@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="ru" class="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вайб-кодинг — Полный курс · Неделя 1</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #08080c;
+  --surface: #0f0f16;
+  --surface-2: #16161f;
+  --surface-3: #1e1e2a;
+  --border: #252536;
+  --border-hover: #3a3a52;
+  --text: #e4e4ee;
+  --text-dim: #7e7e9a;
+  --text-mid: #a8a8c0;
+  --green: #00e676;
+  --green-dim: #00c864;
+  --green-glow: rgba(0,230,118,0.1);
+  --green-glow-strong: rgba(0,230,118,0.2);
+  --orange: #ff7043;
+  --orange-glow: rgba(255,112,67,0.12);
+  --blue: #42a5f5;
+  --blue-glow: rgba(66,165,245,0.12);
+  --purple: #ab47bc;
+  --purple-glow: rgba(171,71,188,0.12);
+  --red: #ef5350;
+  --red-glow: rgba(239,83,80,0.12);
+  --cyan: #26c6da;
+  --yellow: #ffd54f;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+a{color:var(--green);text-decoration:none;transition:opacity .2s;}
+a:hover{opacity:.8;}
+
+/* ─── NAV ─── */
+.topnav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(8,8,12,.88);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+  transform:translateY(-100%);transition:transform .35s ease;
+}
+.topnav.show{transform:translateY(0);}
+.topnav-inner{
+  max-width:1120px;margin:0 auto;height:54px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;
+}
+.topnav-brand{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:.85rem;color:var(--green);}
+.topnav-tabs{display:flex;gap:4px;list-style:none;}
+.topnav-tabs a{
+  font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.5px;
+  color:var(--text-dim);padding:6px 12px;border-radius:6px;transition:all .2s;
+}
+.topnav-tabs a:hover,.topnav-tabs a.active{color:var(--green);background:var(--green-glow);}
+
+/* ─── HERO ─── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:100px 32px 80px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:'';position:absolute;top:-300px;right:-200px;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,var(--green-glow) 0%,transparent 65%);
+  animation:heroPulse 5s ease-in-out infinite;pointer-events:none;
+}
+@keyframes heroPulse{0%,100%{opacity:.35;transform:scale(1);}50%{opacity:.6;transform:scale(1.08);}}
+.hero-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:3px;
+  text-transform:uppercase;color:var(--green);margin-bottom:20px;
+  display:inline-flex;align-items:center;gap:10px;
+}
+.hero-tag::before{content:'';width:32px;height:1px;background:var(--green);}
+.hero h1{
+  font-size:clamp(2.4rem,5.5vw,4.8rem);font-weight:800;
+  line-height:1.06;max-width:880px;letter-spacing:-2px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--green),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-p{margin-top:24px;font-size:1.05rem;color:var(--text-dim);max-width:580px;font-weight:300;}
+.hero-metrics{display:flex;gap:40px;margin-top:44px;flex-wrap:wrap;}
+.hm{display:flex;flex-direction:column;}
+.hm-n{font-family:'IBM Plex Mono',monospace;font-size:2rem;font-weight:700;color:var(--green);}
+.hm-l{font-size:.8rem;color:var(--text-dim);margin-top:2px;}
+
+/* ─── SIDEBAR LAYOUT ─── */
+.course-wrap{
+  max-width:1200px;margin:0 auto;padding:0 32px 80px;
+  display:grid;grid-template-columns:240px 1fr;gap:40px;
+}
+.sidebar{position:sticky;top:72px;align-self:start;height:calc(100vh - 90px);overflow-y:auto;}
+.sidebar::-webkit-scrollbar{width:3px;}
+.sidebar-section{margin-bottom:28px;}
+.sidebar-label{
+  font-family:'IBM Plex Mono',monospace;font-size:.6rem;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--text-dim);margin-bottom:10px;padding-left:12px;
+}
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;
+  padding:9px 12px;border-radius:8px;cursor:pointer;
+  transition:all .2s;font-size:.82rem;color:var(--text-dim);
+  border-left:2px solid transparent;
+}
+.sidebar-item:hover{background:var(--surface-2);color:var(--text);border-left-color:var(--border-hover);}
+.sidebar-item.active{background:var(--green-glow);color:var(--green);border-left-color:var(--green);font-weight:500;}
+.sidebar-item .si-num{
+  font-family:'IBM Plex Mono',monospace;font-size:.65rem;
+  color:var(--text-dim);min-width:22px;
+}
+.sidebar-item.active .si-num{color:var(--green);}
+.sidebar-week{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 12px;border-radius:8px;cursor:pointer;
+  font-size:.85rem;font-weight:600;color:var(--text-mid);
+  transition:all .2s;margin-bottom:4px;
+}
+.sidebar-week:hover{color:var(--text);}
+.sidebar-week.active-week{color:var(--green);}
+.sidebar-week .sw-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--border);flex-shrink:0;
+}
+.sidebar-week.active-week .sw-dot{background:var(--green);}
+.sidebar-week.locked{opacity:.4;pointer-events:none;}
+
+/* ─── MAIN CONTENT ─── */
+.main-content{min-width:0;}
+
+/* ─── LESSON VIEW ─── */
+.lesson-view{display:none;}
+.lesson-view.active{display:block;}
+
+.lesson-hero{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:40px;margin-bottom:32px;
+  position:relative;overflow:hidden;
+}
+.lesson-hero::before{
+  content:'';position:absolute;top:0;right:0;width:200px;height:200px;
+  background:radial-gradient(circle,var(--green-glow) 0%,transparent 70%);pointer-events:none;
+}
+.lesson-meta{
+  display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;
+}
+.lesson-badge{
+  font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:1.5px;
+  text-transform:uppercase;padding:4px 10px;border-radius:5px;
+}
+.badge-theory{background:var(--purple-glow);color:var(--purple);}
+.badge-practice{background:var(--green-glow);color:var(--green);}
+.badge-review{background:var(--blue-glow);color:var(--blue);}
+.badge-security{background:var(--red-glow);color:var(--red);}
+.lesson-dur-badge{
+  font-family:'IBM Plex Mono',monospace;font-size:.65rem;
+  color:var(--text-dim);
+}
+.lesson-view h1{font-size:1.8rem;font-weight:700;letter-spacing:-.5px;line-height:1.2;margin-bottom:12px;}
+.lesson-view .lesson-subtitle{font-size:1rem;color:var(--text-dim);font-weight:300;max-width:600px;}
+
+/* ─── CONTENT BLOCKS ─── */
+.content-section{margin-bottom:40px;}
+.content-section h2{
+  font-size:1.25rem;font-weight:700;margin-bottom:16px;
+  padding-bottom:10px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.content-section h3{font-size:1.05rem;font-weight:600;margin:20px 0 10px;color:var(--text);}
+.content-section p{color:var(--text-mid);font-size:.92rem;margin-bottom:12px;line-height:1.7;}
+.content-section ul{list-style:none;margin-bottom:16px;}
+.content-section li{
+  padding:6px 0;font-size:.9rem;color:var(--text-mid);
+  display:flex;gap:10px;align-items:flex-start;
+}
+.content-section li::before{content:'▸';color:var(--green);flex-shrink:0;margin-top:1px;}
+.content-section ol{margin-bottom:16px;padding-left:20px;}
+.content-section ol li{padding:4px 0;font-size:.9rem;color:var(--text-mid);display:list-item;}
+.content-section ol li::before{display:none;}
+
+/* ─── CODE BLOCKS ─── */
+.code-block{
+  background:#0c0c14;border:1px solid var(--border);border-radius:10px;
+  margin:16px 0 20px;overflow:hidden;
+}
+.code-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 16px;background:var(--surface-2);border-bottom:1px solid var(--border);
+}
+.code-lang{font-family:'IBM Plex Mono',monospace;font-size:.68rem;color:var(--text-dim);letter-spacing:1px;text-transform:uppercase;}
+.code-copy{
+  font-family:'IBM Plex Mono',monospace;font-size:.65rem;
+  color:var(--text-dim);cursor:pointer;padding:3px 8px;border-radius:4px;
+  border:1px solid var(--border);background:transparent;transition:all .2s;
+}
+.code-copy:hover{border-color:var(--green);color:var(--green);}
+.code-body{
+  padding:16px 20px;overflow-x:auto;
+  font-family:'IBM Plex Mono',monospace;font-size:.8rem;line-height:1.7;
+  color:var(--text-mid);white-space:pre;
+}
+.code-body .kw{color:var(--purple);}
+.code-body .str{color:var(--green);}
+.code-body .cm{color:var(--text-dim);font-style:italic;}
+.code-body .fn{color:var(--blue);}
+.code-body .tag{color:var(--orange);}
+.code-body .attr{color:var(--cyan);}
+.code-body .val{color:var(--yellow);}
+
+/* ─── TIP / WARNING BOXES ─── */
+.tip-box{
+  border-radius:10px;padding:20px 24px;margin:16px 0 20px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.tip-box.green{background:var(--green-glow);border:1px solid rgba(0,230,118,.18);}
+.tip-box.orange{background:var(--orange-glow);border:1px solid rgba(255,112,67,.2);}
+.tip-box.blue{background:var(--blue-glow);border:1px solid rgba(66,165,245,.2);}
+.tip-box.red{background:var(--red-glow);border:1px solid rgba(239,83,80,.2);}
+.tip-icon{font-size:1.2rem;flex-shrink:0;margin-top:1px;}
+.tip-box p{font-size:.88rem;color:var(--text-mid);line-height:1.6;margin:0;}
+.tip-box strong{color:var(--text);}
+
+/* ─── PROMPT EXAMPLES ─── */
+.prompt-example{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:24px;margin:16px 0 20px;
+}
+.prompt-label{
+  font-family:'IBM Plex Mono',monospace;font-size:.65rem;letter-spacing:2px;
+  text-transform:uppercase;color:var(--green);margin-bottom:10px;
+}
+.prompt-text{
+  font-size:.9rem;color:var(--text);line-height:1.7;
+  padding:14px 18px;background:var(--surface-2);border-radius:8px;
+  border-left:3px solid var(--green);
+}
+.prompt-comment{font-size:.82rem;color:var(--text-dim);margin-top:10px;font-style:italic;}
+
+/* ─── TASK CARD ─── */
+.task-card{
+  background:linear-gradient(135deg,var(--surface),var(--surface-2));
+  border:1px solid var(--border);border-radius:14px;
+  padding:28px;margin:20px 0;
+}
+.task-card h3{
+  font-size:1rem;font-weight:600;margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.task-card h3::before{
+  content:'⚡';
+}
+.task-steps{list-style:none;counter-reset:ts;}
+.task-steps li{
+  counter-increment:ts;padding:10px 0;
+  border-bottom:1px solid var(--border);
+  font-size:.88rem;color:var(--text-mid);
+  display:flex;gap:12px;align-items:flex-start;
+}
+.task-steps li:last-child{border-bottom:none;}
+.task-steps li::before{
+  content:counter(ts);
+  font-family:'IBM Plex Mono',monospace;font-size:.7rem;
+  color:var(--green);background:var(--green-glow);
+  width:24px;height:24px;border-radius:6px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-weight:600;
+}
+
+/* ─── INTERACTIVE CHECKLIST ─── */
+.checklist{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:24px;margin:20px 0;
+}
+.checklist h3{font-size:1rem;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.cl-items{list-style:none;}
+.cl-items li{
+  padding:10px 0;border-bottom:1px solid rgba(37,37,54,.6);
+  display:flex;gap:12px;align-items:center;
+  font-size:.88rem;color:var(--text-dim);cursor:pointer;transition:all .2s;
+}
+.cl-items li:last-child{border-bottom:none;}
+.cl-items li:hover{color:var(--text);}
+.cl-box{
+  width:20px;height:20px;border-radius:5px;
+  border:2px solid var(--border);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;font-size:.7rem;
+}
+.cl-items li.done .cl-box{background:var(--green);border-color:var(--green);color:var(--bg);}
+.cl-items li.done{color:var(--green-dim);text-decoration:line-through;}
+
+/* ─── NAV BUTTONS ─── */
+.lesson-nav{
+  display:flex;justify-content:space-between;margin-top:48px;
+  padding-top:24px;border-top:1px solid var(--border);
+}
+.lesson-nav-btn{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 20px;border-radius:10px;cursor:pointer;
+  background:var(--surface);border:1px solid var(--border);
+  color:var(--text-dim);font-size:.85rem;transition:all .2s;
+}
+.lesson-nav-btn:hover{border-color:var(--green);color:var(--green);background:var(--green-glow);}
+.lesson-nav-btn.disabled{opacity:.3;pointer-events:none;}
+
+/* ─── OVERVIEW PAGE ─── */
+.overview-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;
+}
+.overview-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:24px;transition:all .25s;cursor:pointer;
+}
+.overview-card:hover{border-color:var(--green);transform:translateY(-2px);}
+.oc-num{
+  font-family:'IBM Plex Mono',monospace;font-size:.65rem;
+  color:var(--text-dim);letter-spacing:1px;margin-bottom:8px;
+}
+.oc-title{font-size:.95rem;font-weight:600;margin-bottom:6px;}
+.oc-desc{font-size:.82rem;color:var(--text-dim);line-height:1.5;}
+.oc-tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;}
+.oc-tag{
+  font-family:'IBM Plex Mono',monospace;font-size:.6rem;
+  padding:3px 8px;border-radius:4px;letter-spacing:.5px;
+}
+
+/* ─── WEEK HEADER ─── */
+.week-intro{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:40px;margin-bottom:32px;
+}
+.week-intro h1{font-size:2rem;font-weight:800;letter-spacing:-1px;margin-bottom:12px;}
+.week-intro p{color:var(--text-dim);font-size:.95rem;max-width:600px;}
+.week-stats{display:flex;gap:32px;margin-top:24px;flex-wrap:wrap;}
+.ws{display:flex;flex-direction:column;}
+.ws-n{font-family:'IBM Plex Mono',monospace;font-size:1.6rem;font-weight:700;color:var(--green);}
+.ws-l{font-size:.75rem;color:var(--text-dim);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:900px){
+  .course-wrap{grid-template-columns:1fr;padding:0 20px 60px;}
+  .sidebar{display:none;}
+  .hero{padding:80px 20px 60px;}
+  .overview-grid{grid-template-columns:1fr;}
+  .lesson-hero{padding:28px;}
+  .topnav-tabs{display:none;}
+}
+
+/* ── LANG SWITCH ── */
+.lang-sw{position:fixed;top:14px;right:14px;z-index:300;display:flex;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;backdrop-filter:blur(20px);}
+.lang-sw button{padding:7px 14px;font-family:'IBM Plex Mono',monospace;font-size:.68rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);background:transparent;border:none;cursor:pointer;transition:all .2s;position:relative;}
+.lang-sw button:not(:last-child)::after{content:'';position:absolute;right:0;top:20%;bottom:20%;width:1px;background:var(--border);}
+.lang-sw button:hover{color:var(--text);}
+.lang-sw button.on{color:var(--green);background:var(--green-glow);}
+@media(max-width:900px){.lang-sw{top:10px;right:10px;}.lang-sw button{padding:5px 9px;font-size:.6rem;}}
+[data-l]{display:none!important;}
+html.ru [data-l="ru"]{display:inline!important;}
+html.kz [data-l="kz"]{display:inline!important;}
+html.en [data-l="en"]{display:inline!important;}
+</style>
+</head>
+<body>
+<div class="lang-sw"><button class="on" onclick="setL('ru')">RU</button><button onclick="setL('kz')">ҚЗ</button><button onclick="setL('en')">EN</button></div>
+
+<!-- NAV -->
+<nav class="topnav" id="topnav">
+  <div class="topnav-inner">
+    <div class="topnav-brand">// VIBE_CODE</div>
+    <ul class="topnav-tabs" id="navTabs"></ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag"><span data-l="ru">Месяц 1 · Неделя 1 — Полный курс</span><span data-l="kz">1-ай · 1-апта — Толық курс</span><span data-l="en">Month 1 · Week 1 — Full Course</span></div>
+  <h1>Вайб-кодинг:<br>строим <em><span data-l="ru">лендинг</span><span data-l="kz">лендинг</span><span data-l="en">landing</span></em> с AI<br>от нуля до деплоя</h1>
+  <p class="hero-p"><span data-l="ru">6 полных уроков с теорией, практикой, примерами промптов и пошаговыми заданиями. Каждый урок — шаг к рабочему сайту.</span><span data-l="kz">6 толық сабақ: теория, практика, промпт мысалдары және қадамдық тапсырмалар. Әр сабақ — жұмыс істейтін сайтқа бір қадам.</span><span data-l="en">6 full lessons with theory, practice, prompt examples and step-by-step tasks. Each lesson is a step towards a working site.</span></p>
+  <div class="hero-metrics">
+    <div class="hm"><span class="hm-n">6</span><span class="hm-l"><span data-l="ru">уроков</span><span data-l="kz">сабақ</span><span data-l="en">lessons</span></span></div>
+    <div class="hm"><span class="hm-n">~7ч</span><span class="hm-l"><span data-l="ru">контента</span><span data-l="kz">контент</span><span data-l="en">content</span></span></div>
+    <div class="hm"><span class="hm-n">12</span><span class="hm-l"><span data-l="ru">практик</span><span data-l="kz">практика</span><span data-l="en">practices</span></span></div>
+    <div class="hm"><span class="hm-n">1</span><span class="hm-l"><span data-l="ru">проект</span><span data-l="kz">жоба</span><span data-l="en">project</span></span></div>
+  </div>
+</section>
+
+<!-- COURSE BODY -->
+<div class="course-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-label"><span data-l="ru">Неделя 1</span><span data-l="kz">Апта 1</span><span data-l="en">Week 1</span></div>
+      <div class="sidebar-item active" onclick="showLesson(0)" data-lesson="0">
+        <span class="si-num">00</span> Обзор недели
+      </div>
+      <div class="sidebar-item" onclick="showLesson(1)" data-lesson="1">
+        <span class="si-num">01</span> Что такое вайб-кодинг
+      </div>
+      <div class="sidebar-item" onclick="showLesson(2)" data-lesson="2">
+        <span class="si-num">02</span> Промпт-инженерия
+      </div>
+      <div class="sidebar-item" onclick="showLesson(3)" data-lesson="3">
+        <span class="si-num">03</span> HTML/CSS/JS за 60 мин
+      </div>
+      <div class="sidebar-item" onclick="showLesson(4)" data-lesson="4">
+        <span class="si-num">04</span> Собираем лендинг с AI
+      </div>
+      <div class="sidebar-item" onclick="showLesson(5)" data-lesson="5">
+        <span class="si-num">05</span> Деплой на Vercel
+      </div>
+      <div class="sidebar-item" onclick="showLesson(6)" data-lesson="6">
+        <span class="si-num">06</span> Валидация AI-кода
+      </div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label"><span data-l="ru">Неделя 2–4</span><span data-l="kz">Апта 2–4</span><span data-l="en">Week 2–4</span></div>
+      <div class="sidebar-week locked"><span class="sw-dot"></span> Неделя 2: Backend + БД</div>
+      <div class="sidebar-week locked"><span class="sw-dot"></span> Неделя 3: Auth + подписки</div>
+      <div class="sidebar-week locked"><span class="sw-dot"></span> Неделя 4: Мобилка</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content" id="mainContent">
+
+<!-- ════════════════════════════════════════════ -->
+<!-- LESSON 0: OVERVIEW -->
+<!-- ════════════════════════════════════════════ -->
+<div class="lesson-view active" id="lesson-0">
+  <div class="week-intro">
+    <div class="lesson-meta">
+      <span class="lesson-badge badge-theory"><span data-l="ru">НЕДЕЛЯ 01</span><span data-l="kz">АПТА 01</span><span data-l="en">WEEK 01</span></span>
+    </div>
+    <h1><span data-l="ru">Основы вайб-кодинга + Лендинг</span><span data-l="kz">Вайб-кодинг негіздері + Лендинг</span><span data-l="en">Vibe Coding Basics + Landing Page</span></h1>
+    <p><span data-l="ru">За эту неделю ты пройдёшь путь от нуля до задеплоенного лендинга. Каждый день — новый шаг: от понимания промптов до живого сайта на своём домене.</span><span data-l="kz">Бұл аптада сен нөлден деплой етілген лендингке дейінгі жолды өтесің. Күн сайын жаңа қадам: промпттарды түсінуден бастап, өз доменіңдегі тірі сайтқа дейін.</span><span data-l="en">This week you'll go from zero to a deployed landing page. Each day is a new step: from understanding prompts to a live site on your own domain.</span></p>
+    <div class="week-stats">
+      <div class="ws"><span class="ws-n">6</span><span class="ws-l"><span data-l="ru">уроков</span><span data-l="kz">сабақ</span><span data-l="en">lessons</span></span></div>
+      <div class="ws"><span class="ws-n">~7ч</span><span class="ws-l"><span data-l="ru">времени</span><span data-l="kz">уақыт</span><span data-l="en">of time</span></span></div>
+      <div class="ws"><span class="ws-n">1</span><span class="ws-l"><span data-l="ru">лендинг</span><span data-l="kz">лендинг</span><span data-l="en">landing</span></span></div>
+      <div class="ws"><span class="ws-n">1</span><span class="ws-l"><span data-l="ru">чеклист</span><span data-l="kz">чеклист</span><span data-l="en">checklist</span></span></div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">📋 Карта уроков</span><span data-l="kz">📋 Сабақтар картасы</span><span data-l="en">📋 Lesson Map</span></h2>
+    <div class="overview-grid">
+      <div class="overview-card" onclick="showLesson(1)">
+        <div class="oc-num"><span data-l="ru">УРОК 01 · 30 мин</span><span data-l="kz">САБАҚ 01 · 30 мин</span><span data-l="en">LESSON 01 · 30 min</span></div>
+        <div class="oc-title"><span data-l="ru">Что такое вайб-кодинг и почему это работает</span><span data-l="kz">Вайб-кодинг дегеніміз не және неліктен жұмыс істейді</span><span data-l="en">What is vibe coding and why it works</span></div>
+        <div class="oc-desc"><span data-l="ru">Философия подхода, сравнение с классикой, где AI силён и где врёт</span><span data-l="kz">Тәсілдің философиясы, классикамен салыстыру, AI қайда күшті және қайда алдайды</span><span data-l="en">Philosophy, comparison with traditional, where AI is strong and where it lies</span></div>
+        <div class="oc-tags"><span class="oc-tag badge-theory"><span data-l="ru">теория</span><span data-l="kz">теория</span><span data-l="en">theory</span></span></div>
+      </div>
+      <div class="overview-card" onclick="showLesson(2)">
+        <div class="oc-num"><span data-l="ru">УРОК 02 · 45 мин</span><span data-l="kz">САБАҚ 02 · 45 мин</span><span data-l="en">LESSON 02 · 45 min</span></div>
+        <div class="oc-title"><span data-l="ru">Промпт-инженерия для кода</span><span data-l="kz">Кодқа арналған промпт-инженерия</span><span data-l="en">Prompt engineering for code</span></div>
+        <div class="oc-desc"><span data-l="ru">Структура промпта, контекст, итерации, реальные примеры</span><span data-l="kz">Промпт құрылымы, контекст, итерациялар, нақты мысалдар</span><span data-l="en">Prompt structure, context, iterations, real examples</span></div>
+        <div class="oc-tags"><span class="oc-tag badge-theory"><span data-l="ru">теория</span><span data-l="kz">теория</span><span data-l="en">theory</span></span><span class="oc-tag badge-practice"><span data-l="ru">практика</span><span data-l="kz">практика</span><span data-l="en">practice</span></span></div>
+      </div>
+      <div class="overview-card" onclick="showLesson(3)">
+        <div class="oc-num"><span data-l="ru">УРОК 03 · 60 мин</span><span data-l="kz">САБАҚ 03 · 60 мин</span><span data-l="en">LESSON 03 · 60 min</span></div>
+        <div class="oc-title"><span data-l="ru">HTML/CSS/JS за 60 минут</span><span data-l="kz">HTML/CSS/JS 60 минутта</span><span data-l="en">HTML/CSS/JS in 60 minutes</span></div>
+        <div class="oc-desc"><span data-l="ru">Читаем код, а не пишем. Минимум для понимания AI-вывода</span><span data-l="kz">Кодты оқимыз, жазбаймыз. AI нәтижесін түсіну үшін минимум</span><span data-l="en">Read code, don't write. Minimum to understand AI output</span></div>
+        <div class="oc-tags"><span class="oc-tag badge-theory"><span data-l="ru">теория</span><span data-l="kz">теория</span><span data-l="en">theory</span></span><span class="oc-tag badge-practice"><span data-l="ru">практика</span><span data-l="kz">практика</span><span data-l="en">practice</span></span></div>
+      </div>
+      <div class="overview-card" onclick="showLesson(4)">
+        <div class="oc-num"><span data-l="ru">УРОК 04 · 90 мин</span><span data-l="kz">САБАҚ 04 · 90 мин</span><span data-l="en">LESSON 04 · 90 min</span></div>
+        <div class="oc-title"><span data-l="ru">Собираем лендинг с AI от нуля</span><span data-l="kz">AI-мен нөлден лендинг жинаймыз</span><span data-l="en">Building a landing page with AI from scratch</span></div>
+        <div class="oc-desc"><span data-l="ru">Главная практика: пошагово собираешь полноценный сайт через промпты</span><span data-l="kz">Негізгі практика: промпттар арқылы қадамдап толық сайт жинайсың</span><span data-l="en">Main practice: step by step build a full site through prompts</span></div>
+        <div class="oc-tags"><span class="oc-tag badge-practice"><span data-l="ru">практика</span><span data-l="kz">практика</span><span data-l="en">practice</span></span></div>
+      </div>
+      <div class="overview-card" onclick="showLesson(5)">
+        <div class="oc-num"><span data-l="ru">УРОК 05 · 45 мин</span><span data-l="kz">САБАҚ 05 · 45 мин</span><span data-l="en">LESSON 05 · 45 min</span></div>
+        <div class="oc-title">Деплой: Vercel, домены, HTTPS</div>
+        <div class="oc-desc"><span data-l="ru">Публикуешь сайт в интернет — он доступен всем по ссылке</span><span data-l="kz">Сайтты интернетке жариялайсың — ол сілтеме арқылы барлығына қолжетімді</span><span data-l="en">Publish the site online — accessible to everyone via link</span></div>
+        <div class="oc-tags"><span class="oc-tag badge-practice"><span data-l="ru">практика</span><span data-l="kz">практика</span><span data-l="en">practice</span></span></div>
+      </div>
+      <div class="overview-card" onclick="showLesson(6)">
+        <div class="oc-num"><span data-l="ru">УРОК 06 · 40 мин</span><span data-l="kz">САБАҚ 06 · 40 мин</span><span data-l="en">LESSON 06 · 40 min</span></div>
+        <div class="oc-title"><span data-l="ru">Валидация AI-кода</span><span data-l="kz">AI-код валидациясы</span><span data-l="en">AI code validation</span></div>
+        <div class="oc-desc"><span data-l="ru">Чеклист проверки, типичные ошибки AI, DevTools, Lighthouse</span><span data-l="kz">Тексеру чеклисті, AI-дың типтік қателері, DevTools, Lighthouse</span><span data-l="en">Validation checklist, typical AI errors, DevTools, Lighthouse</span></div>
+        <div class="oc-tags"><span class="oc-tag badge-review"><span data-l="ru">ревью</span><span data-l="kz">шолу</span><span data-l="en">review</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🗓 Расписание недели</span><span data-l="kz">🗓 Апта кестесі</span><span data-l="en">🗓 Weekly Schedule</span></h2>
+    <p><span data-l="ru">Рекомендуемый ритм — не обязательно строго по дням, но логика последовательности важна.</span><span data-l="kz">Ұсынылатын ырғақ — күн бойынша қатаң емес, бірақ ретпен логика маңызды.</span><span data-l="en">Recommended rhythm — not strictly day-by-day, but the logic of sequence matters.</span></p>
+    <div class="overview-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="overview-card" style="cursor:default;">
+        <div class="oc-num"><span data-l="ru">ПН · 1-2 ч</span><span data-l="kz">ДС · 1-2 сағ</span><span data-l="en">MON · 1-2 hrs</span></div>
+        <div class="oc-title"><span data-l="ru">Теория</span><span data-l="kz">Теория</span><span data-l="en">Theory</span></div>
+        <div class="oc-desc"><span data-l="ru">Уроки 01-02: введение + промптинг</span><span data-l="kz">01-02 сабақтар: кіріспе + промптинг</span><span data-l="en">Lessons 01-02: intro + prompting</span></div>
+      </div>
+      <div class="overview-card" style="cursor:default;">
+        <div class="oc-num"><span data-l="ru">ВТ · 1-2 ч</span><span data-l="kz">СС · 1-2 сағ</span><span data-l="en">TUE · 1-2 hrs</span></div>
+        <div class="oc-title"><span data-l="ru">Основы кода</span><span data-l="kz">Код негіздері</span><span data-l="en">Code basics</span></div>
+        <div class="oc-desc"><span data-l="ru">Урок 03: HTML/CSS/JS чтение</span><span data-l="kz">Сабақ 03: HTML/CSS/JS оқу</span><span data-l="en">Lesson 03: HTML/CSS/JS reading</span></div>
+      </div>
+      <div class="overview-card" style="cursor:default;">
+        <div class="oc-num"><span data-l="ru">СР-ЧТ · 2-3 ч</span><span data-l="kz">СР-БС · 2-3 сағ</span><span data-l="en">WED-THU · 2-3 hrs</span></div>
+        <div class="oc-title"><span data-l="ru">Сборка лендинга</span><span data-l="kz">Лендинг жинау</span><span data-l="en">Building the landing</span></div>
+        <div class="oc-desc"><span data-l="ru">Урок 04: главная практика</span><span data-l="kz">Сабақ 04: негізгі практика</span><span data-l="en">Lesson 04: main practice</span></div>
+      </div>
+      <div class="overview-card" style="cursor:default;">
+        <div class="oc-num"><span data-l="ru">ПТ · 1-2 ч</span><span data-l="kz">ЖМ · 1-2 сағ</span><span data-l="en">FRI · 1-2 hrs</span></div>
+        <div class="oc-title"><span data-l="ru">Деплой + валидация</span><span data-l="kz">Деплой + валидация</span><span data-l="en">Deploy + validation</span></div>
+        <div class="oc-desc"><span data-l="ru">Уроки 05-06: публикация + ревью</span><span data-l="kz">05-06 сабақтар: жариялау + шолу</span><span data-l="en">Lessons 05-06: publishing + review</span></div>
+      </div>
+      <div class="overview-card" style="cursor:default;">
+        <div class="oc-num"><span data-l="ru">СБ · 1.5 ч</span><span data-l="kz">СН · 1.5 сағ</span><span data-l="en">SAT · 1.5 hrs</span></div>
+        <div class="oc-title"><span data-l="ru">Групповой созвон</span><span data-l="kz">Топтық кездесу</span><span data-l="en">Group call</span></div>
+        <div class="oc-desc"><span data-l="ru">Разбор работ, Q&A, фидбек</span><span data-l="kz">Жұмыстарды талдау, Q&A, кері байланыс</span><span data-l="en">Work review, Q&A, feedback</span></div>
+      </div>
+      <div class="overview-card" style="cursor:default;">
+        <div class="oc-num"><span data-l="ru">ВС · 1 ч</span><span data-l="kz">ЖС · 1 сағ</span><span data-l="en">SUN · 1 hr</span></div>
+        <div class="oc-title"><span data-l="ru">Финальная сдача</span><span data-l="kz">Финалдық тапсыру</span><span data-l="en">Final submission</span></div>
+        <div class="oc-desc"><span data-l="ru">Лендинг задеплоен и проверен</span><span data-l="kz">Лендинг деплой етілді және тексерілді</span><span data-l="en">Landing deployed and verified</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- LESSON 1 -->
+<!-- ════════════════════════════════════════════ -->
+<div class="lesson-view" id="lesson-1">
+  <div class="lesson-hero">
+    <div class="lesson-meta">
+      <span class="lesson-badge badge-theory"><span data-l="ru">теория</span><span data-l="kz">теория</span><span data-l="en">theory</span></span>
+      <span class="lesson-dur-badge"><span data-l="ru">⏱ 30 минут</span><span data-l="kz">⏱ 30 минут</span><span data-l="en">⏱ 30 min</span></span>
+    </div>
+    <h1><span data-l="ru">Урок 01. Что такое вайб-кодинг и почему это работает</span><span data-l="kz">Сабақ 01. Вайб-кодинг дегеніміз не және неліктен жұмыс істейді</span><span data-l="en">Lesson 01. What is vibe coding and why it works</span></h1>
+    <p class="lesson-subtitle"><span data-l="ru">Философия подхода, сравнение с классическим обучением, где AI силён и где врёт</span><span data-l="kz">Тәсілдің философиясы, классикалық оқытумен салыстыру, AI қайда күшті және қайда алдайды</span><span data-l="en">Philosophy of the approach, comparison with classical learning, where AI is strong and where it lies</span></p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🎯 Цель урока</span><span data-l="kz">🎯 Сабақтың мақсаты</span><span data-l="en">🎯 Lesson Goal</span></h2>
+    <p><span data-l="ru">Понять, что такое вайб-кодинг, чем он отличается от классического программирования, и сформировать правильные ожидания: AI — инструмент, а не замена мозга.</span><span data-l="kz">Вайб-кодинг дегеніміз не, ол классикалық бағдарламалаудан немен ерекшеленетінін түсіну және дұрыс күтулерді қалыптастыру: AI — құрал, миды алмастырушы емес.</span><span data-l="en">Understand what vibe coding is, how it differs from traditional programming, and set proper expectations: AI is a tool, not a replacement for your brain.</span></p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">📖 Что такое вайб-кодинг</span><span data-l="kz">📖 Вайб-кодинг дегеніміз не</span><span data-l="en">📖 What is vibe coding</span></h2>
+    <p><span data-l="ru">Вайб-кодинг (vibe coding) — подход к созданию программ, при котором ты описываешь нейросети</span><span data-l="kz">Вайб-кодинг (vibe coding) — бағдарламалар жасау тәсілі, мұнда сен нейрожеліге</span><span data-l="en">Vibe coding — an approach to building software where you describe to AI</span> <strong>что</strong> хочешь получить, а она генерирует код. Ты не пишешь код руками — ты управляешь AI через промпты.</p>
+    <p><span data-l="ru">Термин ввёл Андрей Карпатий (бывший директор AI в Tesla) в феврале 2025. Идея: «ты просто вайбишь с нейросетью, описываешь что хочешь, и оно появляется».</span><span data-l="kz">Терминді Андрей Карпатий (Tesla-ның бұрынғы AI директоры) 2025 жылдың ақпанында енгізді. Идея: «сен жай нейрожелімен вайбтайсың, не қалайтыныңды сипаттайсың, және ол пайда болады».</span><span data-l="en">The term was coined by Andrej Karpathy (former AI director at Tesla) in February 2025. The idea: "you just vibe with the AI, describe what you want, and it appears".</span></p>
+
+    <h3><span data-l="ru">Классика vs Вайб-кодинг</span><span data-l="kz">Классика vs Вайб-кодинг</span><span data-l="en">Traditional vs Vibe Coding</span></h3>
+    <div class="overview-grid">
+      <div class="overview-card" style="cursor:default;border-left:3px solid var(--text-dim);">
+        <div class="oc-title"><span data-l="ru">Классический подход</span><span data-l="kz">Классикалық тәсіл</span><span data-l="en">Traditional approach</span></div>
+        <div class="oc-desc"><span data-l="ru">Учишь синтаксис → пишешь код → отлаживаешь → месяцы до результата. Высокий порог входа. Глубокое понимание.</span><span data-l="kz">Синтаксисті үйренесің → код жазасың → отладка жасайсың → нәтижеге дейін айлар. Кіру табалдырығы жоғары. Терең түсіну.</span><span data-l="en">Learn syntax → write code → debug → months to results. High entry barrier. Deep understanding.</span></div>
+      </div>
+      <div class="overview-card" style="cursor:default;border-left:3px solid var(--green);">
+        <div class="oc-title"><span data-l="ru">Вайб-кодинг</span><span data-l="kz">Вайб-кодинг</span><span data-l="en">Vibe coding</span></div>
+        <div class="oc-desc"><span data-l="ru">Описываешь задачу → AI генерирует → ты проверяешь → результат за часы. Низкий порог входа. Понимание приходит через практику.</span><span data-l="kz">Тапсырманы сипаттайсың → AI генерациялайды → сен тексересің → нәтиже сағаттарда. Кіру табалдырығы төмен. Түсіну практика арқылы келеді.</span><span data-l="en">Describe the task → AI generates → you verify → results in hours. Low entry barrier. Understanding comes through practice.</span></div>
+      </div>
+    </div>
+
+    <h3><span data-l="ru">Где AI силён</span><span data-l="kz">AI қайда күшті</span><span data-l="en">Where AI is strong</span></h3>
+    <ul>
+      <li><span data-l="ru">Бойлерплейт-код: формы, таблицы, навигация, CRUD</span><span data-l="kz">Бойлерплейт-код: формалар, кестелер, навигация, CRUD</span><span data-l="en">Boilerplate code: forms, tables, navigation, CRUD</span></li>
+      <li><span data-l="ru">Стандартные паттерны: авторизация, API-роуты, компоненты</span><span data-l="kz">Стандартты паттерндер: авторизация, API-роуттар, компоненттер</span><span data-l="en">Standard patterns: auth, API routes, components</span></li>
+      <li><span data-l="ru">Вёрстка и CSS: от описания к визуалу за секунды</span><span data-l="kz">Верстка және CSS: сипаттаудан визуалға секундтарда</span><span data-l="en">Layout and CSS: from description to visual in seconds</span></li>
+      <li><span data-l="ru">Рефакторинг: переименование, реструктуризация, оптимизация</span><span data-l="kz">Рефакторинг: қайта атау, қайта құрылымдау, оптимизация</span><span data-l="en">Refactoring: renaming, restructuring, optimization</span></li>
+    </ul>
+
+    <h3><span data-l="ru">Где AI врёт (критически важно!)</span><span data-l="kz">AI қайда алдайды (өте маңызды!)</span><span data-l="en">Where AI lies (critically important!)</span></h3>
+    <ul>
+      <li><span data-l="ru">Безопасность: пропускает валидацию, хранит пароли в открытом виде</span><span data-l="kz">Қауіпсіздік: валидацияны өткізіп жібереді, құпиясөздерді ашық сақтайды</span><span data-l="en">Security: skips validation, stores passwords in plain text</span></li>
+      <li><span data-l="ru">Бизнес-логика: не понимает контекст твоего бизнеса</span><span data-l="kz">Бизнес-логика: сенің бизнесіңнің контекстін түсінбейді</span><span data-l="en">Business logic: doesn't understand your business context</span></li>
+      <li><span data-l="ru">Edge-кейсы: не думает о пограничных ситуациях</span><span data-l="kz">Edge-кейстер: шекаралық жағдайлар туралы ойламайды</span><span data-l="en">Edge cases: doesn't think about boundary situations</span></li>
+      <li><span data-l="ru">Актуальность: может использовать устаревшие библиотеки и подходы</span><span data-l="kz">Өзектілік: ескірген кітапханалар мен тәсілдерді қолдануы мүмкін</span><span data-l="en">Relevance: may use outdated libraries and approaches</span></li>
+      <li><span data-l="ru">Галлюцинации: уверенно пишет код, который не работает</span><span data-l="kz">Галлюцинациялар: жұмыс істемейтін кодты сенімді жазады</span><span data-l="en">Hallucinations: confidently writes code that doesn't work</span></li>
+    </ul>
+
+    <div class="tip-box orange">
+      <span class="tip-icon">⚠️</span>
+      <p><strong>45% AI-сгенерированного кода содержит уязвимости</strong> (Stanford, 2023). Это не значит «не используй AI» — это значит «всегда проверяй». Вот зачем нам чеклисты валидации.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🧠 Правильный Mindset</span><span data-l="kz">🧠 Дұрыс Mindset</span><span data-l="en">🧠 Right Mindset</span></h2>
+    <p><span data-l="ru">Вайб-кодинг — это не «AI всё сделает за меня». Это новый навык:</span><span data-l="kz">Вайб-кодинг — бұл «AI бәрін менің орныма жасайды» емес. Бұл жаңа дағды:</span><span data-l="en">Vibe coding is not "AI will do everything for me". It's a new skill:</span> <strong>уметь направлять AI и проверять результат</strong>. Ты — архитектор и ревьюер. AI — быстрый, но невнимательный исполнитель.</p>
+
+    <div class="tip-box green">
+      <span class="tip-icon">💡</span>
+      <p><strong><span data-l="ru">Формула вайб-кодинга:</span><span data-l="kz">Вайб-кодинг формуласы:</span><span data-l="en">Vibe coding formula:</span></strong> Промпт → Генерация → Чтение кода → Проверка → Итерация. Не «промпт → деплой». Между генерацией и деплоем всегда стоит твоя проверка.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🛠 Инструменты курса</span><span data-l="kz">🛠 Курс құралдары</span><span data-l="en">🛠 Course Tools</span></h2>
+    <p><span data-l="ru">На протяжении первой недели ты будешь использовать:</span><span data-l="kz">Бірінші апта бойы сен мыналарды қолданасың:</span><span data-l="en">Throughout the first week you will use:</span></p>
+    <ul>
+      <li><strong>AI-ассистент</strong> — Claude, ChatGPT, или Cursor. Основной инструмент генерации кода</li>
+      <li><strong>VS Code</strong> — редактор кода (бесплатный). Сюда ты будешь вставлять и проверять сгенерированный код</li>
+      <li><strong>Браузер (DevTools)</strong> — для проверки результата и дебага</li>
+      <li><strong>Next.js</strong> — фреймворк для React-приложений</li>
+      <li><strong>Vercel</strong> — платформа для деплоя (бесплатный тариф)</li>
+      <li><strong>GitHub</strong> — хранение кода (бесплатно)</li>
+    </ul>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">⚡ Практика: Установка окружения</span><span data-l="kz">⚡ Практика: Ортаны орнату</span><span data-l="en">⚡ Practice: Setting Up</span></h2>
+    <div class="task-card">
+      <h3><span data-l="ru">Задание: подготовь рабочее место</span><span data-l="kz">Тапсырма: жұмыс орнын дайында</span><span data-l="en">Task: set up your workspace</span></h3>
+      <ul class="task-steps">
+        <li>Установи <strong>VS Code</strong>: <a href="https://code.visualstudio.com" target="_blank">code.visualstudio.com</a></li>
+        <li>Установи <strong>Node.js</strong> (версия 18+): <a href="https://nodejs.org" target="_blank">nodejs.org</a></li>
+        <li>Зарегистрируйся на <strong>GitHub</strong>: <a href="https://github.com" target="_blank">github.com</a></li>
+        <li>Зарегистрируйся на <strong>Vercel</strong>: <a href="https://vercel.com" target="_blank">vercel.com</a> (через GitHub)</li>
+        <li>Открой терминал и проверь: <code>node --version</code> должна показать v18+</li>
+        <li>Получи доступ к AI-ассистенту (Claude / ChatGPT / Cursor)</li>
+      </ul>
+    </div>
+
+    <div class="tip-box blue">
+      <span class="tip-icon">🔧</span>
+      <p>Если что-то не устанавливается — <strong>спроси AI</strong>! Это твоя первая практика промптинга: «У меня MacOS/Windows, при установке Node.js возникает ошибка [текст ошибки]. Как исправить?»</p>
+    </div>
+  </div>
+
+  <div class="checklist">
+    <h3><span data-l="ru">✅ Чеклист урока 01</span><span data-l="kz">✅ Сабақ 01 чеклисті</span><span data-l="en">✅ Lesson 01 Checklist</span></h3>
+    <ul class="cl-items">
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Понимаю, что такое вайб-кодинг</span><span data-l="kz">Вайб-кодинг дегеніміз не екенін түсінемін</span><span data-l="en">I understand what vibe coding is</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Знаю, где AI силён и где врёт</span><span data-l="kz">AI қайда күшті және қайда алдайтынын білемін</span><span data-l="en">I know where AI is strong and where it lies</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">VS Code установлен</span><span data-l="kz">VS Code орнатылды</span><span data-l="en">VS Code installed</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Node.js установлен (v18+)</span><span data-l="kz">Node.js орнатылды (v18+)</span><span data-l="en">Node.js installed (v18+)</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Аккаунты GitHub + Vercel созданы</span><span data-l="kz">GitHub + Vercel аккаунттары жасалды</span><span data-l="en">GitHub + Vercel accounts created</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Есть доступ к AI-ассистенту</span><span data-l="kz">AI-ассистентке қол жетімділік бар</span><span data-l="en">Access to AI assistant available</span></li>
+    </ul>
+  </div>
+
+  <div class="lesson-nav">
+    <div class="lesson-nav-btn disabled"><span data-l="ru">← Назад</span><span data-l="kz">← Артқа</span><span data-l="en">← Back</span></div>
+    <div class="lesson-nav-btn" onclick="showLesson(2)"><span data-l="ru">Урок 02: Промпт-инженерия →</span><span data-l="kz">Сабақ 02: Промпт-инженерия →</span><span data-l="en">Lesson 02: Prompt Engineering →</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- LESSON 2 -->
+<!-- ════════════════════════════════════════════ -->
+<div class="lesson-view" id="lesson-2">
+  <div class="lesson-hero">
+    <div class="lesson-meta">
+      <span class="lesson-badge badge-theory"><span data-l="ru">теория</span><span data-l="kz">теория</span><span data-l="en">theory</span></span>
+      <span class="lesson-badge badge-practice"><span data-l="ru">практика</span><span data-l="kz">практика</span><span data-l="en">practice</span></span>
+      <span class="lesson-dur-badge"><span data-l="ru">⏱ 45 минут</span><span data-l="kz">⏱ 45 минут</span><span data-l="en">⏱ 45 min</span></span>
+    </div>
+    <h1><span data-l="ru">Урок 02. Промпт-инженерия для кода</span><span data-l="kz">Сабақ 02. Кодқа арналған промпт-инженерия</span><span data-l="en">Lesson 02. Prompt engineering for code</span></h1>
+    <p class="lesson-subtitle"><span data-l="ru">Как писать промпты так, чтобы AI генерировал именно то, что нужно</span><span data-l="kz">AI дәл қажетті нәрсені генерациялауы үшін промпттарды қалай жазу керек</span><span data-l="en">How to write prompts so AI generates exactly what you need</span></p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🎯 Цель урока</span><span data-l="kz">🎯 Сабақтың мақсаты</span><span data-l="en">🎯 Lesson Goal</span></h2>
+    <p><span data-l="ru">Научиться формулировать запросы к AI так, чтобы получать качественный, рабочий код с первой-второй попытки. Понять структуру хорошего промпта и типичные ошибки.</span><span data-l="kz">AI-ге сұрауларды сапалы, жұмыс істейтін кодты бірінші-екінші әрекеттен алатындай етіп тұжырымдауды үйрену. Жақсы промпттың құрылымы мен типтік қателерді түсіну.</span><span data-l="en">Learn to formulate requests to AI to get quality, working code on the first-second try. Understand the structure of a good prompt and typical mistakes.</span></p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">📖 Анатомия хорошего промпта</span><span data-l="kz">📖 Жақсы промпттың анатомиясы</span><span data-l="en">📖 Anatomy of a Good Prompt</span></h2>
+    <p><span data-l="ru">Промпт для кода — это не «сделай мне сайт». Хороший промпт состоит из 5 компонентов:</span><span data-l="kz">Кодқа арналған промпт — бұл «маған сайт жаса» емес. Жақсы промпт 5 компоненттен тұрады:</span><span data-l="en">A code prompt is not "make me a website". A good prompt consists of 5 components:</span></p>
+
+    <h3><span data-l="ru">1. Роль (кто ты для AI)</span><span data-l="kz">1. Рөл (AI үшін сен кімсің)</span><span data-l="en">1. Role (who you are for AI)</span></h3>
+    <p><span data-l="ru">Задай контекст: кем AI должен себя считать. Это влияет на качество и стиль кода.</span><span data-l="kz">Контекст бер: AI өзін кім деп санауы керек. Бұл код сапасы мен стиліне әсер етеді.</span><span data-l="en">Set context: who AI should consider itself. This affects code quality and style.</span></p>
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Пример роли</span><span data-l="kz">Рөл мысалы</span><span data-l="en">Role example</span></div>
+      <div class="prompt-text">Ты — senior frontend-разработчик с 10-летним опытом в React и Next.js. Ты пишешь чистый, типизированный код с комментариями.</div>
+    </div>
+
+    <h3><span data-l="ru">2. Контекст (что уже есть)</span><span data-l="kz">2. Контекст (не бар)</span><span data-l="en">2. Context (what already exists)</span></h3>
+    <p><span data-l="ru">Опиши текущее состояние проекта, стек технологий, что уже сделано.</span><span data-l="kz">Жобаның ағымдағы жағдайын, технологиялар стегін, не жасалғанын сипатта.</span><span data-l="en">Describe the current state of the project, tech stack, what's already done.</span></p>
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Пример контекста</span><span data-l="kz">Контекст мысалы</span><span data-l="en">Context example</span></div>
+      <div class="prompt-text">У меня проект на Next.js 14 с App Router, Tailwind CSS, TypeScript. Уже есть главная страница с hero-секцией. Нужно добавить секцию «Преимущества».</div>
+    </div>
+
+    <h3><span data-l="ru">3. Задача (что сделать)</span><span data-l="kz">3. Тапсырма (не істеу керек)</span><span data-l="en">3. Task (what to do)</span></h3>
+    <p><span data-l="ru">Конкретно и однозначно. Одна задача — один промпт.</span><span data-l="kz">Нақты және бір мағыналы. Бір тапсырма — бір промпт.</span><span data-l="en">Specific and unambiguous. One task — one prompt.</span></p>
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">❌ Плохо</span><span data-l="kz">❌ Нашар</span><span data-l="en">❌ Bad</span></div>
+      <div class="prompt-text">Сделай мне красивый сайт</div>
+      <div class="prompt-comment">Слишком абстрактно. AI не знает, что значит «красивый» для тебя.</div>
+    </div>
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">✅ Хорошо</span><span data-l="kz">✅ Жақсы</span><span data-l="en">✅ Good</span></div>
+      <div class="prompt-text">Создай секцию «Преимущества» с 3 карточками в ряд. Каждая карточка: иконка (emoji), заголовок (h3), описание (2-3 строки). На мобильных — в одну колонку. Стиль: минималистичный, тёмный фон (#0a0a0a), зелёный акцент (#00e676).</div>
+    </div>
+
+    <h3><span data-l="ru">4. Ограничения (чего НЕ делать)</span><span data-l="kz">4. Шектеулер (нені ЖАСАМАУ керек)</span><span data-l="en">4. Constraints (what NOT to do)</span></h3>
+    <p><span data-l="ru">AI любит «улучшать» — ограничь его. Скажи, чего не надо.</span><span data-l="kz">AI «жақсартуды» жақсы көреді — оны шекте. Не керек еместігін айт.</span><span data-l="en">AI loves to "improve" — constrain it. Say what's not needed.</span></p>
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Пример ограничений</span><span data-l="kz">Шектеулер мысалы</span><span data-l="en">Constraints example</span></div>
+      <div class="prompt-text">Не используй внешние библиотеки для анимаций. Только CSS transitions. Не добавляй ничего кроме секции «Преимущества». Не меняй существующий код.</div>
+    </div>
+
+    <h3><span data-l="ru">5. Формат ответа (как вернуть)</span><span data-l="kz">5. Жауап форматы (қалай қайтару)</span><span data-l="en">5. Response format (how to return)</span></h3>
+    <p><span data-l="ru">Скажи AI, в каком виде ты хочешь получить результат.</span><span data-l="kz">AI-ге нәтижені қандай түрде алғың келетінін айт.</span><span data-l="en">Tell AI what format you want the result in.</span></p>
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Пример формата</span><span data-l="kz">Формат мысалы</span><span data-l="en">Format example</span></div>
+      <div class="prompt-text">Верни только JSX-код компонента. Без объяснений, без markdown. Один файл: components/Benefits.tsx</div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🔄 Итеративный подход</span><span data-l="kz">🔄 Итеративті тәсіл</span><span data-l="en">🔄 Iterative Approach</span></h2>
+    <p><span data-l="ru">Редко получается идеально с первого раза. Вайб-кодинг — это цикл:</span><span data-l="kz">Бірінші рет идеалды болуы сирек. Вайб-кодинг — бұл цикл:</span><span data-l="en">It rarely comes out perfect the first time. Vibe coding is a cycle:</span></p>
+    <ol>
+      <li><strong>Первый промпт</strong> — получи базу (грубый результат)</li>
+      <li><strong>Посмотри результат</strong> — открой в браузере, проверь</li>
+      <li><strong>Уточняющий промпт</strong> — «Отступы слишком большие, уменьши padding до 16px»</li>
+      <li><strong>Снова проверь</strong> — и так 3-5 итераций</li>
+    </ol>
+
+    <div class="tip-box green">
+      <span class="tip-icon">💡</span>
+      <p><strong><span data-l="ru">Правило 3 итераций:</span><span data-l="kz">3 итерация ережесі:</span><span data-l="en">Rule of 3 iterations:</span></strong> Если за 3 итерации AI не понял, что ты хочешь — проблема в промпте, не в AI. Перепиши запрос с нуля, добавив больше конкретики.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">⚡ Практика: Пишем первые промпты</span><span data-l="kz">⚡ Практика: Алғашқы промпттарды жазамыз</span><span data-l="en">⚡ Practice: Writing First Prompts</span></h2>
+    <div class="task-card">
+      <h3><span data-l="ru">Задание 1: Промпт для кнопки</span><span data-l="kz">Тапсырма 1: Батырмаға арналған промпт</span><span data-l="en">Task 1: Prompt for a button</span></h3>
+      <ul class="task-steps">
+        <li>Открой AI-ассистент (Claude / ChatGPT)</li>
+        <li>Напиши промпт для создания кнопки: зелёная, с hover-эффектом, скруглённые углы, текст «Начать»</li>
+        <li>Получи код, вставь в HTML-файл, открой в браузере</li>
+        <li>Напиши уточняющий промпт: «Добавь плавную анимацию при наведении (scale 1.05) и тень»</li>
+        <li>Сравни результат первой и второй итерации</li>
+      </ul>
+    </div>
+
+    <div class="task-card">
+      <h3><span data-l="ru">Задание 2: Промпт для карточки</span><span data-l="kz">Тапсырма 2: Карточкаға арналған промпт</span><span data-l="en">Task 2: Prompt for a card</span></h3>
+      <ul class="task-steps">
+        <li>Используя формулу «Роль + Контекст + Задача + Ограничения + Формат», напиши промпт для карточки товара</li>
+        <li>Карточка: изображение, название, цена, кнопка «В корзину»</li>
+        <li>Тёмная тема, адаптивная (мобильная версия)</li>
+        <li>Получи код, проверь результат</li>
+        <li>Итерируй: поправь минимум 2 вещи через уточняющие промпты</li>
+      </ul>
+    </div>
+
+    <div class="task-card">
+      <h3><span data-l="ru">Задание 3: Антипаттерны</span><span data-l="kz">Тапсырма 3: Антипаттерндер</span><span data-l="en">Task 3: Anti-patterns</span></h3>
+      <ul class="task-steps">
+        <li>Намеренно напиши плохой промпт: «Сделай красивую шапку для сайта»</li>
+        <li>Посмотри результат — запиши, что не так</li>
+        <li>Перепиши тот же запрос по формуле (роль + контекст + задача + ограничения + формат)</li>
+        <li>Сравни результаты. Запиши разницу</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">📝 Шпаргалка промптов</span><span data-l="kz">📝 Промпттар шпаргалкасы</span><span data-l="en">📝 Prompt Cheat Sheet</span></h2>
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Шаблон универсального промпта</span><span data-l="kz">Әмбебап промпт шаблоны</span><span data-l="en">Universal prompt template</span></div>
+      <div class="prompt-text">Роль: Ты — [роль] с опытом в [технологии].
+
+Контекст: У меня проект на [стек]. Уже есть [что есть]. Нужно [что нужно].
+
+Задача: Создай [что конкретно]. Требования:
+- [требование 1]
+- [требование 2]
+- [требование 3]
+
+Ограничения: Не используй [что не нужно]. Не меняй [что не трогать].
+
+Формат: Верни [формат ответа].</div>
+    </div>
+  </div>
+
+  <div class="checklist">
+    <h3><span data-l="ru">✅ Чеклист урока 02</span><span data-l="kz">✅ Сабақ 02 чеклисті</span><span data-l="en">✅ Lesson 02 Checklist</span></h3>
+    <ul class="cl-items">
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Знаю 5 компонентов хорошего промпта</span><span data-l="kz">Жақсы промпттың 5 компонентін білемін</span><span data-l="en">I know 5 components of a good prompt</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Написал промпт для кнопки и получил рабочий код</span><span data-l="kz">Батырмаға промпт жаздым және жұмыс істейтін код алдым</span><span data-l="en">Wrote a prompt for a button and got working code</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Написал промпт для карточки товара</span><span data-l="kz">Тауар карточкасына промпт жаздым</span><span data-l="en">Wrote a prompt for a product card</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Сравнил плохой и хороший промпт</span><span data-l="kz">Нашар және жақсы промптты салыстырдым</span><span data-l="en">Compared bad and good prompts</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Сохранил шаблон промпта</span><span data-l="kz">Промпт шаблонын сақтадым</span><span data-l="en">Saved prompt template</span></li>
+    </ul>
+  </div>
+
+  <div class="lesson-nav">
+    <div class="lesson-nav-btn" onclick="showLesson(1)"><span data-l="ru">← Урок 01</span><span data-l="kz">← Сабақ 01</span><span data-l="en">← Lesson 01</span></div>
+    <div class="lesson-nav-btn" onclick="showLesson(3)"><span data-l="ru">Урок 03: HTML/CSS/JS →</span><span data-l="kz">Сабақ 03: HTML/CSS/JS →</span><span data-l="en">Lesson 03: HTML/CSS/JS →</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- LESSON 3 -->
+<!-- ════════════════════════════════════════════ -->
+<div class="lesson-view" id="lesson-3">
+  <div class="lesson-hero">
+    <div class="lesson-meta">
+      <span class="lesson-badge badge-theory"><span data-l="ru">теория</span><span data-l="kz">теория</span><span data-l="en">theory</span></span>
+      <span class="lesson-badge badge-practice"><span data-l="ru">практика</span><span data-l="kz">практика</span><span data-l="en">practice</span></span>
+      <span class="lesson-dur-badge"><span data-l="ru">⏱ 60 минут</span><span data-l="kz">⏱ 60 минут</span><span data-l="en">⏱ 60 min</span></span>
+    </div>
+    <h1><span data-l="ru">Урок 03. HTML/CSS/JS за 60 минут</span><span data-l="kz">Сабақ 03. HTML/CSS/JS 60 минутта</span><span data-l="en">Lesson 03. HTML/CSS/JS in 60 minutes</span></h1>
+    <p class="lesson-subtitle"><span data-l="ru">Читаем код, а не пишем. Минимум, чтобы понимать, что AI нагенерировал</span><span data-l="kz">Кодты оқимыз, жазбаймыз. AI не генерациялағанын түсіну үшін минимум</span><span data-l="en">Read code, don't write. The minimum to understand what AI generated</span></p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🎯 Цель урока</span><span data-l="kz">🎯 Сабақтың мақсаты</span><span data-l="en">🎯 Lesson Goal</span></h2>
+    <p><span data-l="ru">Ты не станешь программистом за час. Но ты научишься</span><span data-l="kz">Сен бір сағатта программист болмайсың. Бірақ сен</span><span data-l="en">You won't become a programmer in an hour. But you'll learn to</span> <strong>читать</strong> HTML, CSS и JavaScript достаточно, чтобы понять: AI написал рабочий код или мусор.</p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">📖 HTML — скелет страницы</span><span data-l="kz">📖 HTML — беттің қаңқасы</span><span data-l="en">📖 HTML — Page Skeleton</span></h2>
+    <p><span data-l="ru">HTML (HyperText Markup Language) — это структура страницы. Каждый элемент — тег в угловых скобках. Теги бывают парные (открывающий + закрывающий) и одиночные.</span><span data-l="kz">HTML (HyperText Markup Language) — беттің құрылымы. Әр элемент — бұрыштық жақшалардағы тег. Тегтер жұптық (ашу + жабу) және жалғыз болады.</span><span data-l="en">HTML (HyperText Markup Language) — the structure of the page. Each element is a tag in angle brackets. Tags can be paired (opening + closing) or self-closing.</span></p>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">HTML</span><span class="code-copy" onclick="copyCode(this)"><span data-l="ru">копировать</span><span data-l="kz">көшіру</span><span data-l="en">copy</span></span></div>
+      <div class="code-body"><span class="cm">&lt;!-- Это комментарий. AI их часто пишет для пояснения --&gt;</span>
+
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="str">"container"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;h1&gt;</span>Заголовок страницы<span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;p&gt;</span>Это параграф текста.<span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="str">"https://example.com"</span><span class="tag">&gt;</span>Ссылка<span class="tag">&lt;/a&gt;</span>
+  <span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="str">"photo.jpg"</span> <span class="attr">alt</span>=<span class="str">"Описание"</span> <span class="tag">/&gt;</span>
+  <span class="tag">&lt;button&gt;</span>Нажми меня<span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/div&gt;</span></div>
+    </div>
+
+    <h3><span data-l="ru">Ключевые теги, которые надо знать</span><span data-l="kz">Білу керек негізгі тегтер</span><span data-l="en">Key tags you need to know</span></h3>
+    <ul>
+      <li><code>&lt;div&gt;</code> — универсальный контейнер (блок)</li>
+      <li><code>&lt;h1&gt;...&lt;h6&gt;</code> — заголовки (от главного до мелкого)</li>
+      <li><code>&lt;p&gt;</code> — параграф текста</li>
+      <li><code>&lt;a href="..."&gt;</code> — ссылка</li>
+      <li><code>&lt;img src="..." alt="..."&gt;</code> — картинка</li>
+      <li><code>&lt;button&gt;</code> — кнопка</li>
+      <li><code>&lt;input&gt;</code> — поле ввода</li>
+      <li><code>&lt;ul&gt;/&lt;li&gt;</code> — список</li>
+    </ul>
+
+    <div class="tip-box green">
+      <span class="tip-icon">💡</span>
+      <p><strong><span data-l="ru">Как проверить HTML от AI:</span><span data-l="kz">AI-дан HTML-ді қалай тексеру:</span><span data-l="en">How to check HTML from AI:</span></strong> Каждый открывающий тег должен иметь закрывающий. Если видишь <code>&lt;div&gt;</code> без <code>&lt;/div&gt;</code> — это баг. Все картинки должны иметь <code>alt</code>. Все ссылки — <code>href</code>.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🎨 CSS — внешний вид</span><span data-l="kz">🎨 CSS — сыртқы түрі</span><span data-l="en">🎨 CSS — Appearance</span></h2>
+    <p><span data-l="ru">CSS (Cascading Style Sheets) — это стили: цвета, размеры, отступы, анимации. CSS состоит из селекторов и свойств.</span><span data-l="kz">CSS (Cascading Style Sheets) — стильдер: түстер, өлшемдер, шегіністер, анимациялар. CSS селекторлар мен қасиеттерден тұрады.</span><span data-l="en">CSS (Cascading Style Sheets) — styles: colors, sizes, spacing, animations. CSS consists of selectors and properties.</span></p>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">CSS</span><span class="code-copy" onclick="copyCode(this)"><span data-l="ru">копировать</span><span data-l="kz">көшіру</span><span data-l="en">copy</span></span></div>
+      <div class="code-body"><span class="cm">/* Селектор — на что влияет стиль */</span>
+<span class="fn">.container</span> {
+  <span class="attr">max-width</span>: <span class="val">1200px</span>;        <span class="cm">/* максимальная ширина */</span>
+  <span class="attr">margin</span>: <span class="val">0 auto</span>;           <span class="cm">/* центрирование */</span>
+  <span class="attr">padding</span>: <span class="val">20px</span>;             <span class="cm">/* внутренний отступ */</span>
+}
+
+<span class="fn">h1</span> {
+  <span class="attr">font-size</span>: <span class="val">2.5rem</span>;         <span class="cm">/* размер шрифта */</span>
+  <span class="attr">color</span>: <span class="val">#00e676</span>;            <span class="cm">/* цвет текста */</span>
+  <span class="attr">font-weight</span>: <span class="val">700</span>;          <span class="cm">/* жирность */</span>
+}
+
+<span class="fn">.button</span> {
+  <span class="attr">background</span>: <span class="val">#00e676</span>;
+  <span class="attr">border</span>: <span class="val">none</span>;
+  <span class="attr">border-radius</span>: <span class="val">8px</span>;       <span class="cm">/* скругление углов */</span>
+  <span class="attr">padding</span>: <span class="val">12px 24px</span>;
+  <span class="attr">cursor</span>: <span class="val">pointer</span>;
+  <span class="attr">transition</span>: <span class="val">all 0.2s</span>;     <span class="cm">/* плавная анимация */</span>
+}
+
+<span class="fn">.button</span><span class="tag">:hover</span> {               <span class="cm">/* стиль при наведении */</span>
+  <span class="attr">transform</span>: <span class="val">scale(1.05)</span>;
+}</div>
+    </div>
+
+    <h3><span data-l="ru">Ключевые свойства CSS</span><span data-l="kz">CSS-тің негізгі қасиеттері</span><span data-l="en">Key CSS Properties</span></h3>
+    <ul>
+      <li><code>display: flex / grid</code> — расположение элементов (самое важное!)</li>
+      <li><code>margin / padding</code> — внешний / внутренний отступ</li>
+      <li><code>color / background</code> — цвет текста / фон</li>
+      <li><code>font-size / font-weight</code> — размер / жирность шрифта</li>
+      <li><code>border-radius</code> — скругление углов</li>
+      <li><code>transition / animation</code> — анимации</li>
+      <li><code>@media (max-width: ...)</code> — адаптивность (мобильные стили)</li>
+    </ul>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">⚙️ JavaScript — поведение</span><span data-l="kz">⚙️ JavaScript — мінез-құлық</span><span data-l="en">⚙️ JavaScript — Behavior</span></h2>
+    <p><span data-l="ru">JavaScript (JS) — логика и интерактивность: что происходит при клике, как данные загружаются, как формы отправляются.</span><span data-l="kz">JavaScript (JS) — логика және интерактивтілік: басқан кезде не болады, деректер қалай жүктеледі, формалар қалай жіберіледі.</span><span data-l="en">JavaScript (JS) — logic and interactivity: what happens on click, how data loads, how forms submit.</span></p>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">JavaScript</span><span class="code-copy" onclick="copyCode(this)"><span data-l="ru">копировать</span><span data-l="kz">көшіру</span><span data-l="en">copy</span></span></div>
+      <div class="code-body"><span class="cm">// Переменные — хранят данные</span>
+<span class="kw">const</span> name = <span class="str">"Мой сайт"</span>;
+<span class="kw">let</span> count = <span class="val">0</span>;
+
+<span class="cm">// Функция — блок кода, который можно вызвать</span>
+<span class="kw">function</span> <span class="fn">handleClick</span>() {
+  count = count + <span class="val">1</span>;
+  <span class="fn">console.log</span>(<span class="str">`Кликнули </span>${count}<span class="str"> раз`</span>);
+}
+
+<span class="cm">// Обработчик события — реагирует на действие</span>
+document.<span class="fn">querySelector</span>(<span class="str">'.button'</span>)
+  .<span class="fn">addEventListener</span>(<span class="str">'click'</span>, handleClick);
+
+<span class="cm">// Условие — если/иначе</span>
+<span class="kw">if</span> (count > <span class="val">10</span>) {
+  <span class="fn">alert</span>(<span class="str">"Ты кликнул 10 раз!"</span>);
+}</div>
+    </div>
+
+    <h3><span data-l="ru">Что нужно уметь читать в JS</span><span data-l="kz">JS-те не оқи білу керек</span><span data-l="en">What you need to read in JS</span></h3>
+    <ul>
+      <li><code>const / let</code> — объявление переменных</li>
+      <li><code>function</code> — объявление функции</li>
+      <li><code>=></code> — стрелочная функция (сокращённая запись)</li>
+      <li><code>if / else</code> — условия</li>
+      <li><code>addEventListener</code> — обработка событий (клик, ввод...)</li>
+      <li><code>fetch()</code> — запрос к серверу</li>
+      <li><code>console.log()</code> — вывод для отладки</li>
+      <li><code>async / await</code> — асинхронный код (загрузка данных)</li>
+    </ul>
+
+    <div class="tip-box orange">
+      <span class="tip-icon">⚠️</span>
+      <p><strong>Типичная ошибка AI в JS:</strong> AI часто забывает обработку ошибок. Если видишь <code>fetch()</code> без <code>try/catch</code> или <code>.catch()</code> — это потенциальный баг. Сайт упадёт, если сервер не ответит.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">⚡ Практика: Читаем AI-код</span><span data-l="kz">⚡ Практика: AI-кодты оқимыз</span><span data-l="en">⚡ Practice: Reading AI Code</span></h2>
+
+    <div class="task-card">
+      <h3><span data-l="ru">Задание 1: Расшифровка</span><span data-l="kz">Тапсырма 1: Талдау</span><span data-l="en">Task 1: Decoding</span></h3>
+      <ul class="task-steps">
+        <li>Попроси AI: «Создай простую HTML-страницу с заголовком, тремя карточками и кнопкой. Используй Tailwind CSS.»</li>
+        <li>Получи код и прочитай его — НЕ копируй сразу в браузер</li>
+        <li>Запиши: сколько тегов <code>&lt;div&gt;</code>? Какие CSS-классы используются? Есть ли JavaScript?</li>
+        <li>Теперь открой в браузере и сравни с тем, что ты представлял при чтении</li>
+      </ul>
+    </div>
+
+    <div class="task-card">
+      <h3><span data-l="ru">Задание 2: Найди баг</span><span data-l="kz">Тапсырма 2: Бакті тап</span><span data-l="en">Task 2: Find the bug</span></h3>
+      <ul class="task-steps">
+        <li>Попроси AI: «Создай форму обратной связи с полями: имя, email, сообщение и кнопкой отправки»</li>
+        <li>Открой код и проверь: есть ли атрибут <code>type="email"</code> на поле email?</li>
+        <li>Есть ли <code>required</code> на обязательных полях?</li>
+        <li>Есть ли обработка отправки формы в JS? Что происходит при нажатии кнопки?</li>
+        <li>Запиши все найденные проблемы</li>
+      </ul>
+    </div>
+
+    <div class="task-card">
+      <h3><span data-l="ru">Задание 3: DevTools</span><span data-l="kz">Тапсырма 3: DevTools</span><span data-l="en">Task 3: DevTools</span></h3>
+      <ul class="task-steps">
+        <li>Открой любой сайт (например, google.com)</li>
+        <li>Нажми F12 (или Cmd+Option+I на Mac) — откроется DevTools</li>
+        <li>Вкладка Elements: кликай на элементы — видишь их HTML и CSS</li>
+        <li>Вкладка Console: напиши <code>document.title</code> и нажми Enter</li>
+        <li>Попробуй изменить цвет любого элемента через CSS в DevTools</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="checklist">
+    <h3><span data-l="ru">✅ Чеклист урока 03</span><span data-l="kz">✅ Сабақ 03 чеклисті</span><span data-l="en">✅ Lesson 03 Checklist</span></h3>
+    <ul class="cl-items">
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Знаю основные HTML-теги (div, h1-h6, p, a, img, button)</span><span data-l="kz">Негізгі HTML-тегтерді білемін (div, h1-h6, p, a, img, button)</span><span data-l="en">I know basic HTML tags (div, h1-h6, p, a, img, button)</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Понимаю CSS-свойства (flex, padding, color, border-radius)</span><span data-l="kz">CSS-қасиеттерді түсінемін (flex, padding, color, border-radius)</span><span data-l="en">I understand CSS properties (flex, padding, color, border-radius)</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Могу прочитать базовый JavaScript (переменные, функции, if)</span><span data-l="kz">Базалық JavaScript оқи аламын (айнымалылар, функциялар, if)</span><span data-l="en">I can read basic JavaScript (variables, functions, if)</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Умею открывать DevTools и находить элементы</span><span data-l="kz">DevTools ашып, элементтерді таба аламын</span><span data-l="en">I can open DevTools and find elements</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Прочитал AI-код и нашёл минимум 1 проблему</span><span data-l="kz">AI-кодты оқыдым және кемінде 1 мәселе таптым</span><span data-l="en">Read AI code and found at least 1 problem</span></li>
+    </ul>
+  </div>
+
+  <div class="lesson-nav">
+    <div class="lesson-nav-btn" onclick="showLesson(2)"><span data-l="ru">← Урок 02</span><span data-l="kz">← Сабақ 02</span><span data-l="en">← Lesson 02</span></div>
+    <div class="lesson-nav-btn" onclick="showLesson(4)"><span data-l="ru">Урок 04: Собираем лендинг →</span><span data-l="kz">Сабақ 04: Лендинг жинаймыз →</span><span data-l="en">Lesson 04: Build Landing →</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- LESSON 4 -->
+<!-- ════════════════════════════════════════════ -->
+<div class="lesson-view" id="lesson-4">
+  <div class="lesson-hero">
+    <div class="lesson-meta">
+      <span class="lesson-badge badge-practice"><span data-l="ru">практика</span><span data-l="kz">практика</span><span data-l="en">practice</span></span>
+      <span class="lesson-dur-badge"><span data-l="ru">⏱ 90 минут</span><span data-l="kz">⏱ 90 минут</span><span data-l="en">⏱ 90 min</span></span>
+    </div>
+    <h1><span data-l="ru">Урок 04. Собираем лендинг с AI от нуля</span><span data-l="kz">Сабақ 04. AI-мен нөлден лендинг жинаймыз</span><span data-l="en">Lesson 04. Building a landing page with AI from scratch</span></h1>
+    <p class="lesson-subtitle"><span data-l="ru">Главная практика недели: пошагово строишь полноценный сайт через промпты</span><span data-l="kz">Аптаның негізгі практикасы: промпттар арқылы қадамдап толық сайт жасайсың</span><span data-l="en">Main practice of the week: step by step build a full site through prompts</span></p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🎯 Цель урока</span><span data-l="kz">🎯 Сабақтың мақсаты</span><span data-l="en">🎯 Lesson Goal</span></h2>
+    <p><span data-l="ru">Создать полноценный лендинг — от первой строчки до рабочего сайта. Не за один промпт, а итеративно: секция за секцией, проверяя каждый шаг.</span><span data-l="kz">Толық лендинг жасау — бірінші жолдан жұмыс істейтін сайтқа дейін. Бір промптпен емес, итеративті: секция бойынша, әр қадамды тексеріп.</span><span data-l="en">Create a full landing page — from the first line to a working site. Not in one prompt, but iteratively: section by section, checking each step.</span></p>
+
+    <div class="tip-box blue">
+      <span class="tip-icon">📐</span>
+      <p><strong>Структура лендинга:</strong> Hero → Преимущества → Как это работает → Отзывы → CTA → Footer. Мы пойдём секция за секцией — по одному промпту на каждую.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 1: Создание проекта Next.js</span><span data-l="kz">Қадам 1: Next.js жобасын құру</span><span data-l="en">Step 1: Create Next.js Project</span></h2>
+    <p><span data-l="ru">Начинаем с создания проекта. Открой терминал и выполни:</span><span data-l="kz">Жоба жасаудан бастаймыз. Терминалды аш және орында:</span><span data-l="en">We start by creating the project. Open the terminal and run:</span></p>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">Terminal</span><span class="code-copy" onclick="copyCode(this)"><span data-l="ru">копировать</span><span data-l="kz">көшіру</span><span data-l="en">copy</span></span></div>
+      <div class="code-body">npx create-next-app@latest my-landing --typescript --tailwind --app --src-dir
+cd my-landing
+npm run dev</div>
+    </div>
+
+    <p>Открой <code>http://localhost:3000</code> в браузере — ты увидишь стандартную страницу Next.js. Теперь очисти файл <code>src/app/page.tsx</code> — мы будем заполнять его через AI.</p>
+
+    <div class="tip-box green">
+      <span class="tip-icon">💡</span>
+      <p>Если используешь Cursor — открой проект в нём. Cursor позволяет писать промпты прямо в редакторе и видеть изменения в реальном времени.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 2: Hero-секция</span><span data-l="kz">Қадам 2: Hero-секция</span><span data-l="en">Step 2: Hero Section</span></h2>
+    <p><span data-l="ru">Hero — первое, что видит пользователь. Большой заголовок, подзаголовок, кнопка действия.</span><span data-l="kz">Hero — пайдаланушы көретін бірінші нәрсе. Үлкен тақырып, тақырыпша, әрекет батырмасы.</span><span data-l="en">Hero — the first thing a user sees. Big heading, subheading, action button.</span></p>
+
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Промпт #1 — Hero</span><span data-l="kz">Промпт #1 — Hero</span><span data-l="en">Prompt #1 — Hero</span></div>
+      <div class="prompt-text">Ты — senior frontend-разработчик на Next.js 14 + Tailwind CSS + TypeScript.
+
+Создай Hero-секцию для лендинга [опиши свой проект/бизнес]. Требования:
+- Полноэкранная секция (min-height: 100vh)
+- Большой заголовок (h1) с акцентным словом другого цвета
+- Подзаголовок 1-2 строки
+- Кнопка CTA «Начать бесплатно»
+- Тёмный фон, светлый текст, зелёный акцент
+- Адаптивная вёрстка (мобильная версия)
+- Минимальная анимация: fade-in при загрузке
+
+Верни React-компонент для файла src/app/page.tsx. Tailwind CSS only, без внешних библиотек.</div>
+    </div>
+
+    <div class="task-card">
+      <h3><span data-l="ru">Задание: Hero-секция</span><span data-l="kz">Тапсырма: Hero-секция</span><span data-l="en">Task: Hero Section</span></h3>
+      <ul class="task-steps">
+        <li>Адаптируй промпт выше под свой проект (замени [опиши свой проект])</li>
+        <li>Отправь AI, получи код</li>
+        <li>Вставь код в <code>src/app/page.tsx</code></li>
+        <li>Открой <code>localhost:3000</code> — проверь результат</li>
+        <li>Если что-то не так — напиши уточняющий промпт (например: «Сделай заголовок крупнее», «Измени цвет кнопки»)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 3: Секция «Преимущества»</span><span data-l="kz">Қадам 3: «Артықшылықтар» секциясы</span><span data-l="en">Step 3: Benefits Section</span></h2>
+
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Промпт #2 — Benefits</span><span data-l="kz">Промпт #2 — Benefits</span><span data-l="en">Prompt #2 — Benefits</span></div>
+      <div class="prompt-text">Добавь секцию «Преимущества» после Hero. Требования:
+- 3 или 4 карточки в ряд (на мобильных — в одну колонку)
+- Каждая карточка: emoji-иконка, заголовок (h3), описание (2 строки)
+- Фон секции чуть светлее основного (#111)
+- Карточки с рамкой, hover-эффект (подсветка рамки)
+- Заголовок секции сверху: «Почему [название]»
+
+Стиль: тот же, что в Hero. Tailwind CSS. Код добавь в тот же page.tsx.</div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 4: Секция «Как это работает»</span><span data-l="kz">Қадам 4: «Қалай жұмыс істейді» секциясы</span><span data-l="en">Step 4: How It Works Section</span></h2>
+
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Промпт #3 — How it works</span><span data-l="kz">Промпт #3 — How it works</span><span data-l="en">Prompt #3 — How it works</span></div>
+      <div class="prompt-text">Добавь секцию «Как это работает» после «Преимуществ». Требования:
+- 3 шага в горизонтальную линию с соединяющей линией между ними
+- Каждый шаг: номер (01, 02, 03), заголовок, описание
+- На мобильных — вертикально
+- Анимация: элементы появляются при скролле (CSS animation + intersection observer)
+
+Tailwind CSS, тот же стиль.</div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 5: Секция «Отзывы»</span><span data-l="kz">Қадам 5: «Пікірлер» секциясы</span><span data-l="en">Step 5: Testimonials Section</span></h2>
+
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Промпт #4 — Testimonials</span><span data-l="kz">Промпт #4 — Testimonials</span><span data-l="en">Prompt #4 — Testimonials</span></div>
+      <div class="prompt-text">Добавь секцию «Отзывы» после «Как это работает». Требования:
+- 3 карточки отзывов
+- Каждая: аватар (круглая заглушка), имя, должность, текст отзыва, рейтинг (звёзды)
+- Карточки с тонкой рамкой и лёгким свечением
+- Заголовок секции: «Что говорят пользователи»
+
+Tailwind CSS. Отзывы можно захардкодить — потом заменим на реальные.</div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 6: CTA + Footer</span><span data-l="kz">Қадам 6: CTA + Footer</span><span data-l="en">Step 6: CTA + Footer</span></h2>
+
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Промпт #5 — CTA + Footer</span><span data-l="kz">Промпт #5 — CTA + Footer</span><span data-l="en">Prompt #5 — CTA + Footer</span></div>
+      <div class="prompt-text">Добавь финальную CTA-секцию и Footer. Требования:
+
+CTA-секция:
+- Большой заголовок «Готов начать?»
+- Подзаголовок в 1 строку
+- Кнопка «Начать бесплатно» (такая же, как в Hero)
+- Фон с градиентом или акцентным цветом
+
+Footer:
+- Логотип (текст), навигационные ссылки, копирайт
+- Иконки соцсетей (SVG или emoji)
+- Адаптивный
+
+Tailwind CSS, тот же стиль.</div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 7: Навигация (Header)</span><span data-l="kz">Қадам 7: Навигация (Header)</span><span data-l="en">Step 7: Navigation (Header)</span></h2>
+
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Промпт #6 — Navbar</span><span data-l="kz">Промпт #6 — Navbar</span><span data-l="en">Prompt #6 — Navbar</span></div>
+      <div class="prompt-text">Добавь навигационную панель (navbar) в самый верх страницы. Требования:
+- Фиксированная (sticky) при скролле
+- Логотип слева (текст)
+- Навигационные ссылки: Преимущества, Как работает, Отзывы
+- Кнопка «Начать» справа
+- На мобильных: бургер-меню
+- Фон с blur-эффектом (backdrop-filter)
+
+Плавное появление при скролле вниз. Tailwind CSS.</div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 8: Финальная сборка</span><span data-l="kz">Қадам 8: Финалдық жинау</span><span data-l="en">Step 8: Final Assembly</span></h2>
+    <div class="task-card">
+      <h3><span data-l="ru">Финальная проверка</span><span data-l="kz">Финалдық тексеру</span><span data-l="en">Final Check</span></h3>
+      <ul class="task-steps">
+        <li>Открой сайт на <code>localhost:3000</code> и пролистай от начала до конца</li>
+        <li>Проверь мобильную версию: открой DevTools → Toggle Device (Ctrl+Shift+M)</li>
+        <li>Все ссылки работают? Все секции отображаются?</li>
+        <li>Есть ли визуальные баги? (наложение элементов, обрезка текста)</li>
+        <li>Если нашёл баг — опиши его AI и попроси исправить</li>
+        <li>Сделай финальный промпт: «Проверь код на accessibility: все изображения имеют alt, все кнопки имеют aria-label, контраст текста достаточный»</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="checklist">
+    <h3><span data-l="ru">✅ Чеклист урока 04</span><span data-l="kz">✅ Сабақ 04 чеклисті</span><span data-l="en">✅ Lesson 04 Checklist</span></h3>
+    <ul class="cl-items">
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Проект Next.js создан и запущен</span><span data-l="kz">Next.js жобасы жасалды және іске қосылды</span><span data-l="en">Next.js project created and running</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Hero-секция готова</span><span data-l="kz">Hero-секция дайын</span><span data-l="en">Hero section ready</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Секция «Преимущества» готова</span><span data-l="kz">«Артықшылықтар» секциясы дайын</span><span data-l="en">Benefits section ready</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Секция «Как это работает» готова</span><span data-l="kz">«Қалай жұмыс істейді» секциясы дайын</span><span data-l="en">How it works section ready</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Секция «Отзывы» готова</span><span data-l="kz">«Пікірлер» секциясы дайын</span><span data-l="en">Testimonials section ready</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">CTA + Footer готовы</span><span data-l="kz">CTA + Footer дайын</span><span data-l="en">CTA + Footer ready</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Навигация с бургер-меню готова</span><span data-l="kz">Бургер-менюі бар навигация дайын</span><span data-l="en">Navigation with burger menu ready</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Мобильная версия проверена</span><span data-l="kz">Мобильді нұсқа тексерілді</span><span data-l="en">Mobile version verified</span></li>
+    </ul>
+  </div>
+
+  <div class="lesson-nav">
+    <div class="lesson-nav-btn" onclick="showLesson(3)"><span data-l="ru">← Урок 03</span><span data-l="kz">← Сабақ 03</span><span data-l="en">← Lesson 03</span></div>
+    <div class="lesson-nav-btn" onclick="showLesson(5)"><span data-l="ru">Урок 05: Деплой →</span><span data-l="kz">Сабақ 05: Деплой →</span><span data-l="en">Lesson 05: Deploy →</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- LESSON 5 -->
+<!-- ════════════════════════════════════════════ -->
+<div class="lesson-view" id="lesson-5">
+  <div class="lesson-hero">
+    <div class="lesson-meta">
+      <span class="lesson-badge badge-practice"><span data-l="ru">практика</span><span data-l="kz">практика</span><span data-l="en">practice</span></span>
+      <span class="lesson-dur-badge"><span data-l="ru">⏱ 45 минут</span><span data-l="kz">⏱ 45 минут</span><span data-l="en">⏱ 45 min</span></span>
+    </div>
+    <h1><span data-l="ru">Урок 05. Деплой: Vercel, домены, HTTPS</span><span data-l="kz">Сабақ 05. Деплой: Vercel, домендер, HTTPS</span><span data-l="en">Lesson 05. Deploy: Vercel, domains, HTTPS</span></h1>
+    <p class="lesson-subtitle"><span data-l="ru">Публикуешь сайт в интернет — он доступен всему миру по ссылке</span><span data-l="kz">Сайтты интернетке жариялайсың — ол бүкіл әлемге сілтеме арқылы қолжетімді</span><span data-l="en">Publish the site to the internet — accessible to the whole world via link</span></p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🎯 Цель урока</span><span data-l="kz">🎯 Сабақтың мақсаты</span><span data-l="en">🎯 Lesson Goal</span></h2>
+    <p><span data-l="ru">Задеплоить лендинг на Vercel и получить рабочую ссылку, которую можно отправить кому угодно. Опционально — подключить свой домен.</span><span data-l="kz">Лендингті Vercel-ге деплой ету және кез келген адамға жіберуге болатын жұмыс сілтемесін алу. Қосымша — өз доменіңді қосу.</span><span data-l="en">Deploy the landing to Vercel and get a working link you can send to anyone. Optionally — connect your own domain.</span></p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">📖 Что такое деплой</span><span data-l="kz">📖 Деплой дегеніміз не</span><span data-l="en">📖 What is Deploy</span></h2>
+    <p><span data-l="ru">Деплой (deploy) — публикация сайта в интернет.</span><span data-l="kz">Деплой (deploy) — сайтты интернетке жариялау.</span><span data-l="en">Deploy — publishing a website to the internet.</span> Сейчас сайт работает только на <code>localhost</code> (твоём компьютере). После деплоя он будет доступен по ссылке вроде <code>my-landing.vercel.app</code>.</p>
+    <p><strong>Vercel</strong> — платформа, созданная авторами Next.js. Бесплатный тариф позволяет деплоить неограниченное количество проектов.</p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 1: Создаём репозиторий на GitHub</span><span data-l="kz">Қадам 1: GitHub-та репозиторий жасаймыз</span><span data-l="en">Step 1: Create GitHub Repository</span></h2>
+
+    <div class="code-block">
+      <div class="code-header"><span class="code-lang">Terminal</span><span class="code-copy" onclick="copyCode(this)"><span data-l="ru">копировать</span><span data-l="kz">көшіру</span><span data-l="en">copy</span></span></div>
+      <div class="code-body"><span class="cm"># В папке проекта:</span>
+git init
+git add .
+git commit -m <span class="str">"Initial commit: landing page"</span>
+
+<span class="cm"># Создай репозиторий на github.com, затем:</span>
+git remote add origin https://github.com/ТВОЙ_ЮЗЕРНЕЙМ/my-landing.git
+git branch -M main
+git push -u origin main</div>
+    </div>
+
+    <div class="tip-box blue">
+      <span class="tip-icon">🔧</span>
+      <p>Если не знаком с Git — попроси AI: «Объясни пошагово, как создать репозиторий на GitHub и залить туда мой проект Next.js. Я на [MacOS/Windows].»</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 2: Деплой на Vercel</span><span data-l="kz">Қадам 2: Vercel-ге деплой</span><span data-l="en">Step 2: Deploy to Vercel</span></h2>
+    <div class="task-card">
+      <h3><span data-l="ru">Пошаговая инструкция</span><span data-l="kz">Қадамдық нұсқаулық</span><span data-l="en">Step-by-step Guide</span></h3>
+      <ul class="task-steps">
+        <li>Зайди на <a href="https://vercel.com" target="_blank">vercel.com</a> и войди через GitHub</li>
+        <li>Нажми «Add New Project»</li>
+        <li>Выбери свой репозиторий <code>my-landing</code></li>
+        <li>Vercel автоматически определит Next.js — оставь настройки по умолчанию</li>
+        <li>Нажми «Deploy» и подожди 1-2 минуты</li>
+        <li>Готово! Ты получишь ссылку вида <code>my-landing-abc123.vercel.app</code></li>
+      </ul>
+    </div>
+
+    <div class="tip-box green">
+      <span class="tip-icon">💡</span>
+      <p><strong><span data-l="ru">Автодеплой:</span><span data-l="kz">Автодеплой:</span><span data-l="en">Auto-deploy:</span></strong> Теперь каждый раз, когда ты делаешь <code>git push</code>, Vercel автоматически деплоит новую версию. Изменил код → запушил → через минуту изменения на сайте.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 3: Свой домен (опционально)</span><span data-l="kz">Қадам 3: Өз доменің (қосымша)</span><span data-l="en">Step 3: Custom Domain (optional)</span></h2>
+    <p>Если хочешь, чтобы сайт был на <code>mysite.com</code> вместо <code>*.vercel.app</code>:</p>
+    <ol>
+      <li>Купи домен на любом регистраторе (Namecheap, reg.kz, и т.д.)</li>
+      <li>В Vercel: Settings → Domains → добавь свой домен</li>
+      <li>Vercel покажет DNS-записи — добавь их в настройках домена у регистратора</li>
+      <li>Подожди 5-30 минут — HTTPS настроится автоматически</li>
+    </ol>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">Шаг 4: Проверка после деплоя</span><span data-l="kz">Қадам 4: Деплойдан кейін тексеру</span><span data-l="en">Step 4: Post-Deploy Check</span></h2>
+    <div class="task-card">
+      <h3><span data-l="ru">Чеклист деплоя</span><span data-l="kz">Деплой чеклисті</span><span data-l="en">Deploy Checklist</span></h3>
+      <ul class="task-steps">
+        <li>Открой ссылку Vercel в обычном браузере (не DevTools) — всё отображается?</li>
+        <li>Открой на телефоне — адаптивность работает?</li>
+        <li>Проверь HTTPS: в адресной строке должен быть замок 🔒</li>
+        <li>Отправь ссылку другу — попроси проверить с его устройства</li>
+        <li>Открой <code>https://pagespeed.web.dev</code> и вставь свою ссылку — проверь скорость</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="checklist">
+    <h3><span data-l="ru">✅ Чеклист урока 05</span><span data-l="kz">✅ Сабақ 05 чеклисті</span><span data-l="en">✅ Lesson 05 Checklist</span></h3>
+    <ul class="cl-items">
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Код залит на GitHub</span><span data-l="kz">Код GitHub-қа жүктелді</span><span data-l="en">Code pushed to GitHub</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Сайт задеплоен на Vercel</span><span data-l="kz">Сайт Vercel-ге деплой етілді</span><span data-l="en">Site deployed on Vercel</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Ссылка работает в браузере</span><span data-l="kz">Сілтеме браузерде жұмыс істейді</span><span data-l="en">Link works in browser</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">HTTPS работает (замок в адресной строке)</span><span data-l="kz">HTTPS жұмыс істейді (мекенжай жолағында құлып)</span><span data-l="en">HTTPS works (lock in address bar)</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Сайт проверен на мобильном устройстве</span><span data-l="kz">Сайт мобильді құрылғыда тексерілді</span><span data-l="en">Site verified on mobile device</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">PageSpeed Insights > 80 баллов</span><span data-l="kz">PageSpeed Insights > 80 балл</span><span data-l="en">PageSpeed Insights > 80 points</span></li>
+    </ul>
+  </div>
+
+  <div class="lesson-nav">
+    <div class="lesson-nav-btn" onclick="showLesson(4)"><span data-l="ru">← Урок 04</span><span data-l="kz">← Сабақ 04</span><span data-l="en">← Lesson 04</span></div>
+    <div class="lesson-nav-btn" onclick="showLesson(6)"><span data-l="ru">Урок 06: Валидация →</span><span data-l="kz">Сабақ 06: Валидация →</span><span data-l="en">Lesson 06: Validation →</span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════ -->
+<!-- LESSON 6 -->
+<!-- ════════════════════════════════════════════ -->
+<div class="lesson-view" id="lesson-6">
+  <div class="lesson-hero">
+    <div class="lesson-meta">
+      <span class="lesson-badge badge-review"><span data-l="ru">ревью</span><span data-l="kz">шолу</span><span data-l="en">review</span></span>
+      <span class="lesson-dur-badge"><span data-l="ru">⏱ 40 минут</span><span data-l="kz">⏱ 40 минут</span><span data-l="en">⏱ 40 min</span></span>
+    </div>
+    <h1><span data-l="ru">Урок 06. Валидация AI-кода</span><span data-l="kz">Сабақ 06. AI-код валидациясы</span><span data-l="en">Lesson 06. AI code validation</span></h1>
+    <p class="lesson-subtitle"><span data-l="ru">Чеклист проверки, типичные ошибки AI, DevTools, Lighthouse</span><span data-l="kz">Тексеру чеклисті, AI-дың типтік қателері, DevTools, Lighthouse</span><span data-l="en">Validation checklist, typical AI errors, DevTools, Lighthouse</span></p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🎯 Цель урока</span><span data-l="kz">🎯 Сабақтың мақсаты</span><span data-l="en">🎯 Lesson Goal</span></h2>
+    <p><span data-l="ru">Научиться системно проверять код, который написал AI. Это ключевой навык вайб-кодера: ты отвечаешь за качество, даже если не писал код сам.</span><span data-l="kz">AI жазған кодты жүйелі түрде тексеруді үйрену. Бұл вайб-кодердің негізгі дағдысы: кодты өзің жазбасаң да, сапа үшін сен жауапсың.</span><span data-l="en">Learn to systematically check code written by AI. This is the key skill of a vibe coder: you're responsible for quality, even if you didn't write the code.</span></p>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">📖 Почему валидация критична</span><span data-l="kz">📖 Валидация неліктен маңызды</span><span data-l="en">📖 Why Validation is Critical</span></h2>
+    <p>AI генерирует код, который <em>выглядит</em> правильным. Он компилируется, запускается, красиво выглядит. Но под капотом могут быть:</p>
+    <ul>
+      <li><span data-l="ru">Нерабочие ссылки (href="#" вместо реальных URL)</span><span data-l="kz">Жұмыс істемейтін сілтемелер (нақты URL орнына href="#")</span><span data-l="en">Broken links (href="#" instead of real URLs)</span></li>
+      <li><span data-l="ru">Отсутствие обработки ошибок</span><span data-l="kz">Қателерді өңдеудің болмауы</span><span data-l="en">Lack of error handling</span></li>
+      <li><span data-l="ru">Проблемы с доступностью (accessibility)</span><span data-l="kz">Қолжетімділік мәселелері (accessibility)</span><span data-l="en">Accessibility problems</span></li>
+      <li><span data-l="ru">Утечки памяти (не отписанные listener'ы)</span><span data-l="kz">Жады ағындары (жазылымнан шығарылмаған listener-лер)</span><span data-l="en">Memory leaks (unsubscribed listeners)</span></li>
+      <li><span data-l="ru">Устаревший или deprecated код</span><span data-l="kz">Ескірген немесе deprecated код</span><span data-l="en">Outdated or deprecated code</span></li>
+      <li><span data-l="ru">Захардкоженные данные вместо динамических</span><span data-l="kz">Динамикалық деректер орнына хардкодталған деректер</span><span data-l="en">Hardcoded data instead of dynamic</span></li>
+    </ul>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🔍 Инструмент 1: Chrome DevTools</span><span data-l="kz">🔍 Құрал 1: Chrome DevTools</span><span data-l="en">🔍 Tool 1: Chrome DevTools</span></h2>
+    <p>Открой DevTools (F12) и пройди по вкладкам:</p>
+
+    <h3><span data-l="ru">Console</span><span data-l="kz">Console</span><span data-l="en">Console</span></h3>
+    <p><span data-l="ru">Красные ошибки — баги. Жёлтые предупреждения — потенциальные проблемы. Цель:</span><span data-l="kz">Қызыл қателер — бактер. Сары ескертулер — ықтимал мәселелер. Мақсат:</span><span data-l="en">Red errors — bugs. Yellow warnings — potential problems. Goal:</span> <strong>ноль красных ошибок</strong>.</p>
+
+    <h3><span data-l="ru">Elements</span><span data-l="kz">Elements</span><span data-l="en">Elements</span></h3>
+    <p><span data-l="ru">Проверь структуру DOM: правильная вложенность, семантические теги (header, main, footer, nav, section), наличие alt у картинок.</span><span data-l="kz">DOM құрылымын тексер: дұрыс кірістіру, семантикалық тегтер (header, main, footer, nav, section), суреттерде alt бар-жоғы.</span><span data-l="en">Check DOM structure: correct nesting, semantic tags (header, main, footer, nav, section), alt on images.</span></p>
+
+    <h3><span data-l="ru">Network</span><span data-l="kz">Network</span><span data-l="en">Network</span></h3>
+    <p><span data-l="ru">Проверь: нет ли запросов с ошибками (статус 404, 500)? Все ресурсы загрузились?</span><span data-l="kz">Тексер: қатесі бар сұраулар жоқ па (статус 404, 500)? Барлық ресурстар жүктелді ме?</span><span data-l="en">Check: any requests with errors (status 404, 500)? All resources loaded?</span></p>
+
+    <h3><span data-l="ru">Lighthouse</span><span data-l="kz">Lighthouse</span><span data-l="en">Lighthouse</span></h3>
+    <p><span data-l="ru">Встроенный аудит: нажми вкладку Lighthouse → Analyze page load. Целевые показатели:</span><span data-l="kz">Кіріктірілген аудит: Lighthouse қойындысын бас → Analyze page load. Мақсатты көрсеткіштер:</span><span data-l="en">Built-in audit: click Lighthouse tab → Analyze page load. Target metrics:</span></p>
+    <ul>
+      <li><strong>Performance:</strong> > 80</li>
+      <li><strong>Accessibility:</strong> > 90</li>
+      <li><strong>Best Practices:</strong> > 90</li>
+      <li><strong>SEO:</strong> > 80</li>
+    </ul>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">🔍 Инструмент 2: AI как ревьюер</span><span data-l="kz">🔍 Құрал 2: AI ревьюер ретінде</span><span data-l="en">🔍 Tool 2: AI as Reviewer</span></h2>
+    <p><span data-l="ru">Ты можешь попросить AI проверить свой же код! Это мощная техника.</span><span data-l="kz">Сен AI-дан өзінің кодын тексеруді сұрай аласың! Бұл қуатты техника.</span><span data-l="en">You can ask AI to check its own code! This is a powerful technique.</span></p>
+
+    <div class="prompt-example">
+      <div class="prompt-label"><span data-l="ru">Промпт для ревью</span><span data-l="kz">Шолуға арналған промпт</span><span data-l="en">Review prompt</span></div>
+      <div class="prompt-text">Проверь этот код на ошибки и уязвимости. Обрати внимание на:
+1. Accessibility (alt, aria-labels, семантика)
+2. Производительность (лишние ререндеры, тяжёлые операции)
+3. Безопасность (XSS, инъекции)
+4. Мобильная адаптивность
+5. SEO (мета-теги, заголовки, структура)
+
+Для каждой проблемы укажи: строку, проблему, и как исправить.
+
+[вставь свой код]</div>
+    </div>
+
+    <div class="tip-box orange">
+      <span class="tip-icon">⚠️</span>
+      <p><strong><span data-l="ru">Важно:</span><span data-l="kz">Маңызды:</span><span data-l="en">Important:</span></strong> AI-ревью — это дополнение, а не замена ручной проверки. AI может пропустить те же ошибки, что сам создал. Всегда проверяй критичные вещи вручную.</p>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">⚡ Практика: Полный аудит</span><span data-l="kz">⚡ Практика: Толық аудит</span><span data-l="en">⚡ Practice: Full Audit</span></h2>
+    <div class="task-card">
+      <h3><span data-l="ru">Задание: Аудит своего лендинга</span><span data-l="kz">Тапсырма: Лендингіңді аудит ету</span><span data-l="en">Task: Audit your landing page</span></h3>
+      <ul class="task-steps">
+        <li>Открой задеплоенный лендинг в Chrome</li>
+        <li>Открой DevTools → Console. Запиши все ошибки (если есть)</li>
+        <li>Проверь мобильную версию: Toggle Device → iPhone 12, Galaxy S21</li>
+        <li>Запусти Lighthouse. Запиши результаты по 4 категориям</li>
+        <li>Скопируй весь код <code>page.tsx</code> и отправь AI на ревью (промпт выше)</li>
+        <li>Составь список из минимум 5 улучшений</li>
+        <li>Исправь 3 самых критичных через AI-промпты</li>
+        <li>Запусти Lighthouse повторно. Сравни результаты</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2><span data-l="ru">📋 Финальный чеклист недели</span><span data-l="kz">📋 Аптаның финалдық чеклисті</span><span data-l="en">📋 Final Weekly Checklist</span></h2>
+    <p><span data-l="ru">Это мастер-чеклист, который ты будешь использовать для каждого проекта с AI на протяжении всего курса.</span><span data-l="kz">Бұл мастер-чеклист, оны бүкіл курс бойы AI-мен әр жоба үшін қолданасың.</span><span data-l="en">This is the master checklist you'll use for every AI project throughout the course.</span></p>
+  </div>
+
+  <div class="checklist">
+    <h3><span data-l="ru">🏆 Мастер-чеклист: Валидация AI-кода</span><span data-l="kz">🏆 Мастер-чеклист: AI-код валидациясы</span><span data-l="en">🏆 Master Checklist: AI Code Validation</span></h3>
+    <ul class="cl-items">
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Консоль: 0 красных ошибок</span><span data-l="kz">Консоль: 0 қызыл қате</span><span data-l="en">Console: 0 red errors</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Все ссылки ведут на реальные URL (нет href="#")</span><span data-l="kz">Барлық сілтемелер нақты URL-ге бағытталады (href="#" жоқ)</span><span data-l="en">All links lead to real URLs (no href="#")</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Все изображения имеют alt-атрибуты</span><span data-l="kz">Барлық суреттерде alt-атрибуттар бар</span><span data-l="en">All images have alt attributes</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Мобильная версия: текст читается, кнопки нажимаются</span><span data-l="kz">Мобильді нұсқа: мәтін оқылады, батырмалар басылады</span><span data-l="en">Mobile version: text is readable, buttons are clickable</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Нет горизонтального скролла на мобильных</span><span data-l="kz">Мобильді құрылғыларда көлденең скролл жоқ</span><span data-l="en">No horizontal scroll on mobile</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">HTTPS работает, нет mixed content</span><span data-l="kz">HTTPS жұмыс істейді, mixed content жоқ</span><span data-l="en">HTTPS works, no mixed content</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Мета-теги: title, description заполнены</span><span data-l="kz">Мета-тегтер: title, description толтырылған</span><span data-l="en">Meta tags: title, description filled in</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Lighthouse Performance > 80</span><span data-l="kz">Lighthouse Performance > 80</span><span data-l="en">Lighthouse Performance > 80</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Lighthouse Accessibility > 90</span><span data-l="kz">Lighthouse Accessibility > 90</span><span data-l="en">Lighthouse Accessibility > 90</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Семантические теги: header, main, footer, nav</span><span data-l="kz">Семантикалық тегтер: header, main, footer, nav</span><span data-l="en">Semantic tags: header, main, footer, nav</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">Нет захардкоженных данных, которые должны быть динамическими</span><span data-l="kz">Динамикалық болуы тиіс хардкодталған деректер жоқ</span><span data-l="en">No hardcoded data that should be dynamic</span></li>
+      <li onclick="toggleCl(this)"><span class="cl-box"></span><span data-l="ru">AI-ревью проведён, критичные баги исправлены</span><span data-l="kz">AI-шолу жүргізілді, маңызды бактер жөнделді</span><span data-l="en">AI review done, critical bugs fixed</span></li>
+    </ul>
+  </div>
+
+  <div class="content-section" style="margin-top:48px;">
+    <h2><span data-l="ru">🎉 Итог первой недели</span><span data-l="kz">🎉 Бірінші аптаның қорытындысы</span><span data-l="en">🎉 Week One Summary</span></h2>
+    <p><span data-l="ru">Ты только что прошёл путь от нуля до задеплоенного лендинга. Давай зафиксируем, что ты теперь умеешь:</span><span data-l="kz">Сен жаңа ғана нөлден деплой етілген лендингке дейінгі жолды өттің. Сен енді не біле алатыныңды бекітейік:</span><span data-l="en">You've just gone from zero to a deployed landing page. Let's capture what you can now do:</span></p>
+    <ul>
+      <li><strong>Вайб-кодинг:</strong> понимаешь философию и ограничения подхода</li>
+      <li><strong>Промптинг:</strong> пишешь структурированные промпты из 5 компонентов</li>
+      <li><strong>Код:</strong> читаешь HTML, CSS и JavaScript на базовом уровне</li>
+      <li><strong>Практика:</strong> собрал полный лендинг из 6+ секций через AI</li>
+      <li><strong>Деплой:</strong> сайт живёт в интернете на Vercel</li>
+      <li><strong>Валидация:</strong> умеешь проверять AI-код через DevTools, Lighthouse и AI-ревью</li>
+    </ul>
+
+    <div class="tip-box green">
+      <span class="tip-icon">🚀</span>
+      <p><strong><span data-l="ru">Неделя 2:</span><span data-l="kz">Апта 2:</span><span data-l="en">Week 2:</span></strong> Backend + база данных. Ты добавишь серверную логику, PostgreSQL, API-эндпоинты и соберёшь полноценный веб-магазин. Всё — через AI, с проверкой каждого шага.</p>
+    </div>
+  </div>
+
+  <div class="lesson-nav">
+    <div class="lesson-nav-btn" onclick="showLesson(5)"><span data-l="ru">← Урок 05</span><span data-l="kz">← Сабақ 05</span><span data-l="en">← Lesson 05</span></div>
+    <div class="lesson-nav-btn disabled"><span data-l="ru">Неделя 2 скоро →</span><span data-l="kz">Апта 2 жуырда →</span><span data-l="en">Week 2 coming soon →</span></div>
+  </div>
+</div>
+
+  </main>
+</div>
+
+<div style="height:80px;"></div>
+
+<script>
+// ─── LESSON NAVIGATION ───
+function showLesson(n) {
+  document.querySelectorAll('.lesson-view').forEach(v => v.classList.remove('active'));
+  document.getElementById('lesson-' + n)?.classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(s => s.classList.remove('active'));
+  document.querySelector(`.sidebar-item[data-lesson="${n}"]`)?.classList.add('active');
+  window.scrollTo({ top: document.querySelector('.course-wrap').offsetTop - 70, behavior: 'smooth' });
+  updateNavTabs(n);
+}
+
+// ─── CHECKLIST ───
+function toggleCl(li) { li.classList.toggle('done'); }
+
+// ─── COPY CODE ───
+function copyCode(btn) {
+  const code = btn.closest('.code-block').querySelector('.code-body').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    var cl=document.documentElement.className;btn.textContent=cl==='kz'?'көшірілді!':cl==='en'?'copied!':'скопировано!';btn.classList.add('copied');
+    setTimeout(()=>{var cl2=document.documentElement.className;btn.textContent=cl2==='kz'?'көшіру':cl2==='en'?'copy':'копировать';btn.classList.remove('copied');},1500);
+  });
+}
+
+// ─── STICKY NAV ───
+const topnav = document.getElementById('topnav');
+window.addEventListener('scroll', () => {
+  topnav.classList.toggle('show', window.scrollY > 500);
+});
+
+// ─── NAV TABS ───
+const lessonTitles = [
+  'Обзор', '01 · Введение', '02 · Промпты', '03 · HTML/CSS/JS',
+  '04 · Лендинг', '05 · Деплой', '06 · Валидация'
+];
+function updateNavTabs(active) {
+  const tabs = document.getElementById('navTabs');
+  tabs.innerHTML = lessonTitles.map((t, i) =>
+    `<li><a href="#" onclick="event.preventDefault();showLesson(${i})" class="${i === active ? 'active' : ''}">${t}</a></li>`
+  ).join('');
+}
+updateNavTabs(0);
+
+function setL(l){
+  document.documentElement.className=l;
+  document.documentElement.lang=l==='kz'?'kk':l;
+  document.querySelectorAll('.lang-sw button').forEach(b=>{
+    b.classList.toggle('on',
+      (l==='ru'&&b.textContent==='RU')||(l==='kz'&&b.textContent==='ҚЗ')||(l==='en'&&b.textContent==='EN'));
+  });
+  document.title=l==='kz'?'Вайб-кодинг — Толық курс · Апта 1':l==='en'?'Vibe Coding — Full Course · Week 1':'Вайб-кодинг — Полный курс · Неделя 1';
+  lessonTitles.length=0;
+  var t={ru:['Обзор','01 · Введение','02 · Промпты','03 · HTML/CSS/JS','04 · Лендинг','05 · Деплой','06 · Валидация'],kz:['Шолу','01 · Кіріспе','02 · Промпттар','03 · HTML/CSS/JS','04 · Лендинг','05 · Деплой','06 · Валидация'],en:['Overview','01 · Intro','02 · Prompts','03 · HTML/CSS/JS','04 · Landing','05 · Deploy','06 · Validation']};
+  (t[l]||t.ru).forEach(x=>lessonTitles.push(x));
+  var a=document.querySelector('.sidebar-item.active');
+  updateNavTabs(a?parseInt(a.dataset.lesson):0);
+  document.querySelectorAll('.code-copy').forEach(b=>{if(!b.classList.contains('copied'))b.textContent=l==='kz'?'көшіру':l==='en'?'copy':'копировать';});
+}
+</script>
+</body>
+</html>
